@@ -1,0 +1,19 @@
+Ideas
+=====
+
+- Magic Cards --> sort by colors/cost, Deck Creator, ...
+- Backing Studio --> Recipies für ingridients, Anleitungen...
+- Perodic Table of Mixology (Project Kitchen)
+
+
+Aufteilung
+==========
+
+- LLeom Namensgeber -> code guidelines
+- ich könnte rasch ein GUI in .net machen, ezi Anbindung
+
+
+Technologie
+===========
+
+- asp.net
