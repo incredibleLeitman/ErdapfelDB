@@ -6,6 +6,8 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using ErdapfelDB.Models;                // for our models
+using Microsoft.EntityFrameworkCore;    // for DB connection
 
 namespace ErdapfelDB
 {
@@ -22,6 +24,8 @@ namespace ErdapfelDB
         public void ConfigureServices(IServiceCollection services)
         {
             services.AddMvc();
+            services.AddDbContext<GerichteContext>
+                (options => options.UseSqlServer(Configuration.GetConnectionString("ErdapfelDatabase")));
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
@@ -37,6 +41,7 @@ namespace ErdapfelDB
                 app.UseExceptionHandler("/Home/Error");
             }
 
+            //app.UseDefaultFiles(); // https://stackoverflow.com/questions/43468715/asp-net-core-this-localhost-page-can-t-be-found/49910056#49910056
             app.UseStaticFiles();
 
             app.UseMvc(routes =>

@@ -1,0 +1,11 @@
+use ErdapfelDB
+
+drop table [REZEPTE] -- if exists
+go
+
+create table [REZEPTE]
+(
+   [ID] numeric(38, 0) not null,
+   [NAME] varchar(50) not null
+)
+go

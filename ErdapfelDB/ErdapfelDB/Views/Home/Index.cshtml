@@ -1,6 +1,6 @@
 ﻿@{
     ViewData["Title"] = "Home Page";
-}
+} 
 
 <div id="myCarousel" class="carousel slide" data-ride="carousel" data-interval="6000">
     <ol class="carousel-indicators">
@@ -66,7 +66,13 @@
     </a>
 </div>
 
+<asp:TextBox ID="TxtName" runat="server"></asp:TextBox>
+<asp:Button ID="Button1" runat="server" Text="Save" onclick="Button1_Click" />
+
+
 <div class="row">
+<asp:TextBox ID="TxtName" runat="server"></asp:TextBox>
+<asp:Button ID="Button1" runat="server" Text="Save" onclick="Button1_Click" />
     <div class="col-md-3">
         <h2>Application uses</h2>
         <ul>
