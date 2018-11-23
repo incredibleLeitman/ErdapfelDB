@@ -4,3 +4,6 @@
 /ErdapfelDB/ErdapfelDB/obj/*
 /ErdapfelDB/ErdapfelDB/bin/*
 conbcon/*
+/ErdapfelDB/ErdapfelDBWinForms/obj/*
+/ErdapfelDB/ErdapfelDBWinForms/bin/*
+/ErdapfelDB/ErdapfelDBWinForms/.vs/*

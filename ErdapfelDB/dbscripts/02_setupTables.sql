@@ -1,11 +1,11 @@
 use ErdapfelDB
 
-drop table [REZEPTE] -- if exists
+drop table if exists [REZEPTE]
 go
 
 create table [REZEPTE]
 (
-   [ID] numeric(38, 0) not null,
+   [ID] int not null identity primary key,
    [NAME] varchar(50) not null
 )
 go
