@@ -1,0 +1,10 @@
+﻿<Properties StartupConfiguration="{E270C7D7-B01D-4830-BE98-63C292303E81}|Default">
+  <MonoDevelop.Ide.ItemProperties.ErdapfelDB PreferredExecutionTarget="MonoDevelop.Default" />
+  <MonoDevelop.Ide.Workbench />
+  <MonoDevelop.Ide.DebuggingService.PinnedWatches />
+  <MonoDevelop.Ide.Workspace ActiveConfiguration="Debug" />
+  <MonoDevelop.Ide.DebuggingService.Breakpoints>
+    <BreakpointStore />
+  </MonoDevelop.Ide.DebuggingService.Breakpoints>
+  <MultiItemStartupConfigurations />
+</Properties>
