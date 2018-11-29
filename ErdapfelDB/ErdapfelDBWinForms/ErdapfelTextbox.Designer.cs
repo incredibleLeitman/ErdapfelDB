@@ -28,8 +28,13 @@
         /// </summary>
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
-            //this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.SuspendLayout();
+            // 
+            // ErdapfelTextbox
+            // 
+            this.TextChanged += new System.EventHandler(this.ErdapfelTextbox_TextChanged);
+            this.ResumeLayout(false);
+
         }
 
         #endregion
