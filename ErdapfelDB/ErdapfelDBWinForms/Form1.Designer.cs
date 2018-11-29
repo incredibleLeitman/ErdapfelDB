@@ -35,6 +35,7 @@
             this.button3 = new System.Windows.Forms.Button();
             this.label2 = new System.Windows.Forms.Label();
             this.textBox1 = new System.Windows.Forms.TextBox();
+            this.m_erdText = new ErdapfelTextbox();
             this.button4 = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
@@ -104,13 +105,20 @@
             this.textBox1.Size = new System.Drawing.Size(100, 20);
             this.textBox1.TabIndex = 6;
             // 
+            // m_erdText
+            // 
+            this.m_erdText.Location = new System.Drawing.Point(384, 123);
+            this.m_erdText.Name = "ErdapfelText";
+            this.m_erdText.Size = new System.Drawing.Size(100, 20);
+            this.m_erdText.TabIndex = 7;
+            // 
             // button4
             // 
             this.button4.Enabled = false;
             this.button4.Location = new System.Drawing.Point(222, 156);
             this.button4.Name = "button4";
             this.button4.Size = new System.Drawing.Size(75, 23);
-            this.button4.TabIndex = 7;
+            this.button4.TabIndex = 8;
             this.button4.Text = "Refresh";
             this.button4.UseVisualStyleBackColor = true;
             this.button4.Click += new System.EventHandler(this.button4_Click);
@@ -122,6 +130,7 @@
             this.ClientSize = new System.Drawing.Size(800, 450);
             this.Controls.Add(this.button4);
             this.Controls.Add(this.textBox1);
+            this.Controls.Add(this.m_erdText);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.button3);
             this.Controls.Add(this.button2);
@@ -145,6 +154,7 @@
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.TextBox textBox1;
         private System.Windows.Forms.Button button4;
+        private ErdapfelDBWinForms.ErdapfelTextbox m_erdText;
     }
 }
 
