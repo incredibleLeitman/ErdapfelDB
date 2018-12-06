@@ -28,30 +28,36 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             this.label1 = new System.Windows.Forms.Label();
             this.listBox1 = new System.Windows.Forms.ListBox();
             this.button1 = new System.Windows.Forms.Button();
             this.button2 = new System.Windows.Forms.Button();
             this.button3 = new System.Windows.Forms.Button();
             this.label2 = new System.Windows.Forms.Label();
-            this.textBox1 = new System.Windows.Forms.TextBox();
             this.button4 = new System.Windows.Forms.Button();
+            this.button5 = new System.Windows.Forms.Button();
+            this.erdapfelButton1 = new ErdapfelDBWinForms.ErdapfelButton();
+            this.textBox1 = new ErdapfelDBWinForms.ErdapfelTextbox();
+            this.m_erdText = new ErdapfelDBWinForms.ErdapfelTextbox();
             this.SuspendLayout();
             // 
             // label1
             // 
             this.label1.AutoSize = true;
+            this.label1.BackColor = System.Drawing.Color.Transparent;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(13, 13);
+            this.label1.Location = new System.Drawing.Point(267, 41);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(191, 39);
+            this.label1.Size = new System.Drawing.Size(192, 39);
             this.label1.TabIndex = 0;
             this.label1.Text = "ErdapfelDB";
             // 
             // listBox1
             // 
+            this.listBox1.BackColor = System.Drawing.Color.Moccasin;
             this.listBox1.FormattingEnabled = true;
-            this.listBox1.Location = new System.Drawing.Point(20, 98);
+            this.listBox1.Location = new System.Drawing.Point(96, 99);
             this.listBox1.Name = "listBox1";
             this.listBox1.Size = new System.Drawing.Size(196, 277);
             this.listBox1.TabIndex = 1;
@@ -69,7 +75,7 @@
             // button2
             // 
             this.button2.Enabled = false;
-            this.button2.Location = new System.Drawing.Point(222, 98);
+            this.button2.Location = new System.Drawing.Point(298, 99);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(75, 23);
             this.button2.TabIndex = 3;
@@ -80,7 +86,7 @@
             // button3
             // 
             this.button3.Enabled = false;
-            this.button3.Location = new System.Drawing.Point(221, 127);
+            this.button3.Location = new System.Drawing.Point(297, 128);
             this.button3.Name = "button3";
             this.button3.Size = new System.Drawing.Size(75, 23);
             this.button3.TabIndex = 4;
@@ -91,43 +97,85 @@
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(20, 79);
+            this.label2.BackColor = System.Drawing.Color.Transparent;
+            this.label2.Location = new System.Drawing.Point(96, 80);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(47, 13);
             this.label2.TabIndex = 5;
             this.label2.Text = "Rezepte";
             // 
-            // textBox1
-            // 
-            this.textBox1.Location = new System.Drawing.Point(384, 98);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(100, 20);
-            this.textBox1.TabIndex = 6;
-            // 
             // button4
             // 
             this.button4.Enabled = false;
-            this.button4.Location = new System.Drawing.Point(222, 156);
+            this.button4.Location = new System.Drawing.Point(298, 157);
             this.button4.Name = "button4";
             this.button4.Size = new System.Drawing.Size(75, 23);
-            this.button4.TabIndex = 7;
+            this.button4.TabIndex = 8;
             this.button4.Text = "Refresh";
             this.button4.UseVisualStyleBackColor = true;
             this.button4.Click += new System.EventHandler(this.button4_Click);
+            // 
+            // button5
+            // 
+            this.button5.Location = new System.Drawing.Point(329, 389);
+            this.button5.Name = "button5";
+            this.button5.Size = new System.Drawing.Size(75, 23);
+            this.button5.TabIndex = 9;
+            this.button5.Text = "Exit";
+            this.button5.UseVisualStyleBackColor = true;
+            this.button5.Click += new System.EventHandler(this.button5_Click);
+            // 
+            // erdapfelButton1
+            // 
+            this.erdapfelButton1.BackColor = System.Drawing.Color.Transparent;
+            this.erdapfelButton1.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("erdapfelButton1.BackgroundImage")));
+            this.erdapfelButton1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.erdapfelButton1.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.erdapfelButton1.Location = new System.Drawing.Point(367, 206);
+            this.erdapfelButton1.Name = "erdapfelButton1";
+            this.erdapfelButton1.Size = new System.Drawing.Size(126, 89);
+            this.erdapfelButton1.TabIndex = 10;
+            this.erdapfelButton1.Text = "erdapfelButton1";
+            this.erdapfelButton1.UseVisualStyleBackColor = false;
+            // 
+            // textBox1
+            // 
+            this.textBox1.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.textBox1.Location = new System.Drawing.Point(384, 98);
+            this.textBox1.Multiline = true;
+            this.textBox1.Name = "textBox1";
+            this.textBox1.Size = new System.Drawing.Size(75, 23);
+            this.textBox1.TabIndex = 6;
+            // 
+            // m_erdText
+            // 
+            this.m_erdText.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.m_erdText.Location = new System.Drawing.Point(384, 123);
+            this.m_erdText.Multiline = true;
+            this.m_erdText.Name = "m_erdText";
+            this.m_erdText.Size = new System.Drawing.Size(75, 23);
+            this.m_erdText.TabIndex = 7;
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("$this.BackgroundImage")));
+            this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.erdapfelButton1);
+            this.Controls.Add(this.button5);
             this.Controls.Add(this.button4);
             this.Controls.Add(this.textBox1);
+            this.Controls.Add(this.m_erdText);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.button3);
             this.Controls.Add(this.button2);
             this.Controls.Add(this.button1);
             this.Controls.Add(this.listBox1);
             this.Controls.Add(this.label1);
+            this.DoubleBuffered = true;
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "Form1";
             this.Text = "Form1";
             this.ResumeLayout(false);
@@ -143,8 +191,11 @@
         private System.Windows.Forms.Button button2;
         private System.Windows.Forms.Button button3;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.TextBox textBox1;
+        private ErdapfelDBWinForms.ErdapfelTextbox textBox1;
         private System.Windows.Forms.Button button4;
+        private ErdapfelDBWinForms.ErdapfelTextbox m_erdText;
+        private System.Windows.Forms.Button button5;
+        private ErdapfelButton erdapfelButton1;
     }
 }
 

@@ -1,0 +1,32 @@
+Angabe (Siehe BIF DBS VO 5.2)
+=============================
+
+- Stored Procedures: Zugriff auf Datenbank von außen über Stored Procedures, keine direkten selects, inserts, updates
+- Trigger: absolutes Minimum sind 2 Trigger, sinnvoll eingesetzt (gegebenenfalls sinnvolle Anwendung überlegen)
+- Cursor: mindestens 2 Szenarien wo Cursor sinnvoll eingesetzt werden
+- Views: mindestens 2 Views (sinnvolle Anwendung überlegen)
+- Indizes: auf Indizes nicht vergessen
+- Transaktionen + Errorhandling: ALLE Problembereiche müssen per Errorhandling abgefangen werden
+- Größe der DB: 7 bis 10 Tabellen, befüllt mit Daten, wenn keine sinnvollen Daten verfügbar dann Testdaten
+- Code muss mit den Coding Conventions übereinstimmen
+
+
+Ideas
+=====
+
+- Magic Cards --> sort by colors/cost, Deck Creator, ...
+- Backing Studio --> Recipies für ingridients, Anleitungen...
+- Perodic Table of Mixology (Project Kitchen)
+
+
+Aufteilung
+==========
+
+- LLeom Namensgeber -> code guidelines
+- ich könnte rasch ein GUI in .net machen, ezi Anbindung
+
+
+Technologie
+===========
+
+- asp.net
