@@ -11,23 +11,22 @@ using System.Windows.Forms;
 
 namespace ErdapfelDBWinForms
 {
-    public partial class Form1 : Form
+    public partial class Sortes : Form
     {
         [DllImport("user32.dll", SetLastError = true, CharSet = CharSet.Auto)]
         public static extern IntPtr LoadCursorFromFile(string filename);
 
-        public Form1 ()
+        public Sortes ()
         {
             this.ControlBox = false;
-            //this.WindowState = FormWindowState.Normal;
             this.StartPosition = FormStartPosition.CenterScreen;
             InitializeComponent();
 
             // setting default cursor to something more amazing:
             try
             {
-                //Cursor.Current = new Cursor("C:\\Users\\SyntaX\\OneDrive\\FH_Technikum\\WS2018\\DBS\\Übungen\\Endprojekt\\ErdapfelDB\\ErdapfelDBWinForms\\resources\\icon\\fork.cur");
-                Bitmap bmp = (Bitmap)Bitmap.FromFile("C:\\Users\\SyntaX\\OneDrive\\FH_Technikum\\WS2018\\DBS\\Übungen\\Endprojekt\\ErdapfelDB\\ErdapfelDBWinForms\\resources\\icon\\fork_small.png");
+                // TODO: use ressource file
+                Bitmap bmp = (Bitmap)Bitmap.FromFile("..\\..\\resources\\icon\\fork_small.png");
                 //bmp.MakeTransparent(Color.Black);
                 this.Cursor = new Cursor(bmp.GetHicon());
             }
@@ -86,6 +85,14 @@ namespace ErdapfelDBWinForms
         private void button5_Click(object sender, EventArgs e)
         {
             Application.Exit();
+        }
+
+        private void button6_Click(object sender, EventArgs e)
+        {
+            //Sortes sortes = new Sortes();
+            //sortes.Show();
+            Anecdotes anecdotes = new Anecdotes();
+            anecdotes.Show();
         }
 
         /*const int WM_CTLCOLOREDIT = 0x0133;

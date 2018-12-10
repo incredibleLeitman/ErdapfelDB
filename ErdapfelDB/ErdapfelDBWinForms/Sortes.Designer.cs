@@ -1,6 +1,6 @@
 ﻿namespace ErdapfelDBWinForms
 {
-    partial class Form1
+    partial class Sortes
     {
         /// <summary>
         /// Erforderliche Designervariable.
@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Sortes));
             this.label1 = new System.Windows.Forms.Label();
             this.listBox1 = new System.Windows.Forms.ListBox();
             this.button1 = new System.Windows.Forms.Button();
@@ -40,6 +40,7 @@
             this.erdapfelButton1 = new ErdapfelDBWinForms.ErdapfelButton();
             this.textBox1 = new ErdapfelDBWinForms.ErdapfelTextbox();
             this.m_erdText = new ErdapfelDBWinForms.ErdapfelTextbox();
+            this.button6 = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // label1
@@ -156,13 +157,24 @@
             this.m_erdText.Size = new System.Drawing.Size(75, 23);
             this.m_erdText.TabIndex = 7;
             // 
-            // Form1
+            // button6
+            // 
+            this.button6.Location = new System.Drawing.Point(410, 389);
+            this.button6.Name = "button6";
+            this.button6.Size = new System.Drawing.Size(75, 23);
+            this.button6.TabIndex = 11;
+            this.button6.Text = "Recipes";
+            this.button6.UseVisualStyleBackColor = true;
+            this.button6.Click += new System.EventHandler(this.button6_Click);
+            // 
+            // Sortes
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("$this.BackgroundImage")));
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.button6);
             this.Controls.Add(this.erdapfelButton1);
             this.Controls.Add(this.button5);
             this.Controls.Add(this.button4);
@@ -176,7 +188,7 @@
             this.Controls.Add(this.label1);
             this.DoubleBuffered = true;
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
-            this.Name = "Form1";
+            this.Name = "Sortes";
             this.Text = "Form1";
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -196,6 +208,6 @@
         private ErdapfelDBWinForms.ErdapfelTextbox m_erdText;
         private System.Windows.Forms.Button button5;
         private ErdapfelButton erdapfelButton1;
+        private System.Windows.Forms.Button button6;
     }
 }
-
