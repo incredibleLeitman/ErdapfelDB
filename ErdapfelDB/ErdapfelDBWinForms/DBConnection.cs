@@ -9,8 +9,8 @@ namespace ErdapfelDBWinForms
 {
     public sealed class DBConnection
     {
-        private static string DBString = System.IO.Directory.GetCurrentDirectory() + @"/mydatabase.db";
-        private static string ConnectionString = @"Server=localhost;Database=ErdapfelDB;Integrated Security=true;Trusted_Connection=true;";
+        //private static string DBString = System.IO.Directory.GetCurrentDirectory() + @"/mydatabase.db";
+        private static string ConnectionString = @"Server=.\SQLExpress;Database=ErdapfelDB;Integrated Security=true;Trusted_Connection=true;";
 
         private static readonly Lazy<DBConnection> lazy = new Lazy<DBConnection>(() => new DBConnection());
         public static DBConnection Instance => lazy.Value;

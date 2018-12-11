@@ -1,0 +1,23 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace ErdapfelDBWinForms
+{
+    public partial class Recipes : BasicForm
+    {
+        public Recipes()
+        {
+            this.CursorImage = "..\\..\\resources\\icon\\kochlöffel_small.png";
+            this.setCursor();
+
+            InitializeComponent();
+        }
+    }
+}

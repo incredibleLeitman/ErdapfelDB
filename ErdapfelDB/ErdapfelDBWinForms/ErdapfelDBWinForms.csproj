@@ -51,6 +51,15 @@
     <Compile Include="Anecdotes.Designer.cs">
       <DependentUpon>Anecdotes.cs</DependentUpon>
     </Compile>
+    <Compile Include="Areas.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Areas.Designer.cs">
+      <DependentUpon>Areas.cs</DependentUpon>
+    </Compile>
+    <Compile Include="BasicForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="DBConnection.cs" />
     <Compile Include="ErdapfelButton.cs">
       <SubType>Component</SubType>
@@ -64,6 +73,18 @@
     <Compile Include="ErdapfelTextbox.Designer.cs">
       <DependentUpon>ErdapfelTextbox.cs</DependentUpon>
     </Compile>
+    <Compile Include="Recipes.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Recipes.Designer.cs">
+      <DependentUpon>Recipes.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Shops.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Shops.Designer.cs">
+      <DependentUpon>Shops.cs</DependentUpon>
+    </Compile>
     <Compile Include="Sortes.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -76,8 +97,20 @@
     <EmbeddedResource Include="Anecdotes.resx">
       <DependentUpon>Anecdotes.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Areas.resx">
+      <DependentUpon>Areas.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BasicForm.resx">
+      <DependentUpon>BasicForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="ErdapfelTextbox.resx">
       <DependentUpon>ErdapfelTextbox.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Recipes.resx">
+      <DependentUpon>Recipes.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Shops.resx">
+      <DependentUpon>Shops.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Sortes.resx">
       <DependentUpon>Sortes.cs</DependentUpon>

@@ -11,29 +11,13 @@ using System.Windows.Forms;
 
 namespace ErdapfelDBWinForms
 {
-    public partial class Sortes : Form
+    public partial class Sortes : BasicForm
     {
-        [DllImport("user32.dll", SetLastError = true, CharSet = CharSet.Auto)]
-        public static extern IntPtr LoadCursorFromFile(string filename);
-
         public Sortes ()
         {
-            this.ControlBox = false;
-            this.StartPosition = FormStartPosition.CenterScreen;
+            this.CursorImage = "..\\..\\resources\\icon\\fork_small.png";
+            this.setCursor();
             InitializeComponent();
-
-            // setting default cursor to something more amazing:
-            try
-            {
-                // TODO: use ressource file
-                Bitmap bmp = (Bitmap)Bitmap.FromFile("..\\..\\resources\\icon\\fork_small.png");
-                //bmp.MakeTransparent(Color.Black);
-                this.Cursor = new Cursor(bmp.GetHicon());
-            }
-            catch (Exception e)
-            {
-                MessageBox.Show("Exception: " + e.ToString());
-            }
 
             refreshGui(); // show all DB entries
         }
@@ -50,8 +34,8 @@ namespace ErdapfelDBWinForms
             listBox1.Items.Clear();
             try
             {
-                List<Recipe> recipes = DBConnection.GetAllRecipes();
-                listBox1.Items.AddRange(recipes.ToArray());
+                //List<Recipe> recipes = DBConnection.GetAllRecipes();
+                //listBox1.Items.AddRange(recipes.ToArray());
             }
             catch (System.Exception e) // TODO: correct exception handling
             {
@@ -84,38 +68,32 @@ namespace ErdapfelDBWinForms
 
         private void button5_Click(object sender, EventArgs e)
         {
-            Application.Exit();
+            //Application.Exit();
+            this.Close();
         }
 
         private void button6_Click(object sender, EventArgs e)
         {
-            //Sortes sortes = new Sortes();
-            //sortes.Show();
             Anecdotes anecdotes = new Anecdotes();
             anecdotes.Show();
         }
 
-        /*const int WM_CTLCOLOREDIT = 0x0133;
-        const int TRANSPARENT = 0x1;
-        const int NULL_BRUSH = 0x5;
-
-        [DllImport("gdi32")]
-        static extern int SetBkMode(IntPtr hdc, int bkMode);
-        [DllImport("gdi32")]
-        static extern int SetTextColor(IntPtr hdc, int color);
-        [DllImport("gdi32")]
-        static extern IntPtr GetStockObject(int fnobject);
-
-        protected override void WndProc(ref Message m)
+        private void button7_Click(object sender, EventArgs e)
         {
-            if (m.Msg == WM_CTLCOLOREDIT && m.LParam == m_erdText.Handle)//Type is EDIT(TextBox)
-            {
-                SetBkMode(m.WParam, TRANSPARENT);//Set background transparent
-                //SetTextColor(m.WParam, 0xFF);     //font color is red
-                m.Result = GetStockObject(NULL_BRUSH);
-                return;
-            }
-            else base.WndProc(ref m);
-        }*/
+            Areas areas = new Areas();
+            areas.Show();
+        }
+
+        private void button8_Click(object sender, EventArgs e)
+        {
+            Shops shops = new Shops();
+            shops.Show();
+        }
+
+        private void button9_Click(object sender, EventArgs e)
+        {
+            Recipes recipes = new Recipes();
+            recipes.Show();
+        }
     }
 }
