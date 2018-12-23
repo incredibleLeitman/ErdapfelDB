@@ -10,14 +10,19 @@ using System.Windows.Forms;
 
 namespace ErdapfelDBWinForms
 {
-    public partial class Recipes : BasicForm
+    public partial class Shops : BasicForm
     {
-        public Recipes()
+        public Shops()
         {
-            this.CursorImage = "..\\..\\resources\\icon\\kochlöffel_small.png";
-            this.setCursor();
+            this.CursorImage = "..\\..\\resources\\icon\\basket_small.png";
+            this.SetCursor();
 
             InitializeComponent();
+        }
+
+        private void button_Click(object sender, EventArgs e)
+        {
+            base.Button_Click(sender, e);
         }
     }
 }

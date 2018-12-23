@@ -45,74 +45,85 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Anecdotes.cs">
+    <Compile Include="Forms\Anecdotes.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Anecdotes.Designer.cs">
+    <Compile Include="Forms\Anecdotes.Designer.cs">
       <DependentUpon>Anecdotes.cs</DependentUpon>
     </Compile>
-    <Compile Include="Areas.cs">
+    <Compile Include="Forms\Areas.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Areas.Designer.cs">
+    <Compile Include="Forms\Areas.Designer.cs">
       <DependentUpon>Areas.cs</DependentUpon>
     </Compile>
-    <Compile Include="BasicForm.cs">
+    <Compile Include="Forms\BasicForm.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="DBConnection.cs" />
-    <Compile Include="ErdapfelButton.cs">
+    <Compile Include="Controls\ErdapfelButton.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="ErdapfelButton.Designer.cs">
+    <Compile Include="Controls\ErdapfelButton.Designer.cs">
       <DependentUpon>ErdapfelButton.cs</DependentUpon>
     </Compile>
-    <Compile Include="ErdapfelTextbox.cs">
+    <Compile Include="Controls\ErdapfelTextbox.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="ErdapfelTextbox.Designer.cs">
+    <Compile Include="Controls\ErdapfelTextbox.Designer.cs">
       <DependentUpon>ErdapfelTextbox.cs</DependentUpon>
     </Compile>
-    <Compile Include="Recipes.cs">
+    <Compile Include="Forms\Recipes.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Recipes.Designer.cs">
+    <Compile Include="Forms\Recipes.Designer.cs">
       <DependentUpon>Recipes.cs</DependentUpon>
     </Compile>
-    <Compile Include="Shops.cs">
+    <Compile Include="Forms\Shops.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Shops.Designer.cs">
+    <Compile Include="Forms\Shops.Designer.cs">
       <DependentUpon>Shops.cs</DependentUpon>
     </Compile>
-    <Compile Include="Sortes.cs">
+    <Compile Include="Forms\Sortes.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Sortes.Designer.cs">
+    <Compile Include="Forms\Sortes.Designer.cs">
       <DependentUpon>Sortes.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\Tastes.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Tastes.Designer.cs">
+      <DependentUpon>Tastes.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Anecdote.cs" />
+    <Compile Include="Models\Area.cs" />
+    <Compile Include="Models\Sorte.cs" />
+    <Compile Include="Models\Store.cs" />
+    <Compile Include="Models\Taste.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Recipe.cs" />
-    <EmbeddedResource Include="Anecdotes.resx">
+    <Compile Include="Models\Recipe.cs" />
+    <EmbeddedResource Include="Forms\Anecdotes.resx">
       <DependentUpon>Anecdotes.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Areas.resx">
+    <EmbeddedResource Include="Forms\Areas.resx">
       <DependentUpon>Areas.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="BasicForm.resx">
+    <EmbeddedResource Include="Forms\BasicForm.resx">
       <DependentUpon>BasicForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ErdapfelTextbox.resx">
+    <EmbeddedResource Include="Controls\ErdapfelTextbox.resx">
       <DependentUpon>ErdapfelTextbox.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Recipes.resx">
+    <EmbeddedResource Include="Forms\Recipes.resx">
       <DependentUpon>Recipes.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Shops.resx">
+    <EmbeddedResource Include="Forms\Shops.resx">
       <DependentUpon>Shops.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Sortes.resx">
+    <EmbeddedResource Include="Forms\Sortes.resx">
       <DependentUpon>Sortes.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">

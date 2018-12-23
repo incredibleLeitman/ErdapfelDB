@@ -8,15 +8,14 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace ErdapfelDBWinForms
+namespace ErdapfelDBWinForms.Forms
 {
-    public partial class Shops : BasicForm
+    public partial class Tastes : BasicForm
     {
-        public Shops()
+        public Tastes ()
         {
-            this.CursorImage = "..\\..\\resources\\icon\\basket_small.png";
-            this.setCursor();
-
+            this.CursorImage = "..\\..\\resources\\icon\\fork_small.png";
+            this.SetCursor();
             InitializeComponent();
         }
     }

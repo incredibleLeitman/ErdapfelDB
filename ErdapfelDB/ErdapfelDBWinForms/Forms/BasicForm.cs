@@ -18,7 +18,7 @@ namespace ErdapfelDBWinForms
         [DllImport("user32.dll", SetLastError = true, CharSet = CharSet.Auto)]
         public static extern IntPtr LoadCursorFromFile(string filename);
 
-        public void setCursor()
+        public void SetCursor()
         {
             // setting default cursor to something more amazing:
             if (/*String.IsNullOrWhiteSpace(CursorImage) == false && */System.IO.File.Exists(CursorImage))
@@ -81,6 +81,47 @@ namespace ErdapfelDBWinForms
             this.MouseUp += new System.Windows.Forms.MouseEventHandler(this.OnMouseUp);
             this.ResumeLayout(false);
 
+        }
+
+        protected void Button_Click(object sender, EventArgs e)
+        {
+            if (sender.GetType().IsAssignableFrom(typeof(Button)))
+            {
+                Button button = (Button)sender;
+                if (button.Text == "Schließen")
+                {
+                    this.Close();
+                }
+                else if (button.Text == "Anbaugebiete")
+                {
+                    Areas areas = new Areas();
+                    areas.Show();
+                }
+                else if (button.Text == "Anekdoten")
+                {
+                    Anecdotes anecdotes = new Anecdotes();
+                    anecdotes.Show();
+                }
+                else if (button.Text == "Geschäfte")
+                {
+                    Shops shops = new Shops();
+                    shops.Show();
+                }
+                else if (button.Text == "Gerichte")
+                {
+                    Recipes recipes = new Recipes();
+                    recipes.Show();
+                }
+                else if (button.Text == "Sorten")
+                {
+                    Sortes sortes = new Sortes();
+                    sortes.Show();
+                }
+                else if (button.Text == "Geschmäcker")
+                {
+                    throw new NotImplementedException("Geschmäcker not implemented yet");
+                }
+            }
         }
     }
 }

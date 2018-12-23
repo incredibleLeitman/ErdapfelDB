@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Data.SqlClient;
+using ErdapfelDBWinForms.Models;
 
 namespace ErdapfelDBWinForms
 {
@@ -38,9 +39,11 @@ namespace ErdapfelDBWinForms
                         // read data
                         while (rd.Read())
                         {
-                            Recipe r = new Recipe();
-                            r.Id = rd.GetInt32(0);
-                            r.Name = rd.GetString(1);
+                            Recipe r = new Recipe
+                            {
+                                Id = rd.GetInt32(0),
+                                Name = rd.GetString(1)
+                            };
                             list.Add(r);
                         }
                     }
@@ -102,9 +105,11 @@ namespace ErdapfelDBWinForms
                         // read data
                         while (rd.Read())
                         {
-                            Recipe r = new Recipe();
-                            r.Id = rd.GetInt32(0);
-                            r.Name = rd.GetString(1);
+                            Recipe r = new Recipe
+                            {
+                                Id = rd.GetInt32(0),
+                                Name = rd.GetString(1)
+                            };
                         }
                     }
 

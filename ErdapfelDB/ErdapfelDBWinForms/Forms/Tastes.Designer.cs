@@ -1,6 +1,6 @@
-﻿namespace ErdapfelDBWinForms
+﻿namespace ErdapfelDBWinForms.Forms
 {
-    partial class Areas
+    partial class Tastes
     {
         /// <summary>
         /// Required designer variable.
@@ -28,22 +28,10 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Areas));
-            this.SuspendLayout();
-            // 
-            // Areas
-            // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.components = new System.ComponentModel.Container();
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            //this.BackColor = System.Drawing.Color.BurlyWood;
-            this.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("$this.BackgroundImage")));
-            //this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.ClientSize = new System.Drawing.Size(612, 669);
-            this.DoubleBuffered = true;
-            this.Name = "Areas";
-            this.Text = "Areas";
-            this.ResumeLayout(false);
-
+            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Text = "Tastes";
         }
 
         #endregion
