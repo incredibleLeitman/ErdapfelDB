@@ -15,9 +15,14 @@ namespace ErdapfelDBWinForms
         public Areas()
         {
             this.CursorImage = "..\\..\\resources\\icon\\pitchfork_small.png";
-            this.setCursor();
+            this.SetCursor();
 
             InitializeComponent();
+        }
+
+        private void button_Click(object sender, EventArgs e)
+        {
+            base.Button_Click(sender, e);
         }
     }
 }
