@@ -60,7 +60,7 @@ create table GESCHAEFTE
 (
    ID int identity primary key,
    NAME varchar(50) not null,
-   ERTRAEGLICHKEIT varchar(50) not null
+   ERTRAEGLICHKEIT int not null
 )
 go
 
