@@ -68,7 +68,7 @@ if object_id(N'dbo.ANEKDOTEN', N'U') IS NULL
 create table ANEKDOTEN
 (
    ID int identity primary key,
-   TITEL varchar(50) not null,
+   TITEL varchar(100) not null,
    LORE text not null,
    --wenn unbekannt könnte man authomatisch mit 'unbekannt' ausfüllen
    AUTOR varchar(50) not null,
