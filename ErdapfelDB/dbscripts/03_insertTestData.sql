@@ -4,7 +4,10 @@ use ErdapfelDB
 insert into GEBIETE (REGION, LAND, ZUGEHOERIGKEIT)
 values
     ('Groß-Bieberau', 'Deutschland', 'Lawful Neutral'),
-    ('Noirmoutier', 'Frankreich', 'Neutral Good')
+    ('Noirmoutier', 'Frankreich', 'Neutral Good'),
+    ('Niederösterreich', 'Österreich', 'Lawful Evil'),
+    ('Atzenbrugg', 'Österreich', 'Neutral Good'),
+    ('Köln', 'Deutschland', 'Neutral Evil')
 
 select * from GEBIETE
 
@@ -12,7 +15,8 @@ select * from GEBIETE
 insert into ERDAEPFELSORTEN (NAME, KOCHEIGENSCHAFT, GEWICHT, GROESSE, HERKUNFTSORT)
 values
     ('Ackersegen', 'Mehlig- bis festkochend', 7, 6, 1),
-    ('Bonnotte', 'Vorwiegend festkochend', 4, 5, 2)
+    ('Bonnotte', 'Vorwiegend festkochend', 4, 5, 2),
+    ('Ditta', 'Festkochend', 5, 3, 3)
 
 select * from ERDAEPFELSORTEN
 
@@ -53,8 +57,7 @@ values
     ),
     (
         'Gleichnis des Fleisches der fest- und mehlig-kochenden Erdäpfel',
-        'Du sehr ein Scheit, der Schale ist ein als Fleisch verbarte festkochenden Sein Fleisch das sich der Püreekartoffel.'
-        'Der Fresche Geschmack der gelben Kartoffel',
+        'Du sehr ein Scheit, der Schale ist ein als Fleisch verbarte festkochenden Sein Fleisch das sich der Püreekartoffel.',
         'Johann Wolfgang von Kartoffel',
         'Pythonien'
     )
@@ -70,3 +73,64 @@ values
     (2, 4)
 
 select * from ERDAEPFELSORTEN_GESCHMAECKER
+
+-- ERDAEPFELSORTEN_ANEKDOTEN
+insert into ERDAEPFELSORTEN_ANEKDOTEN (ID_ERD, ID_ANEK)
+values
+    (1, 1),
+    (2, 2),
+    (1, 3),
+    (2, 3)
+
+select * from ERDAEPFELSORTEN_ANEKDOTEN
+
+-- GERICHTE
+insert into GERICHTE (NAME, DAUER, SCHWIERIGKIET, ANLEITUNG)
+values
+    (
+        'Bratkartoffeln',
+        45,
+        3,
+        'Kartoffeln kochen, dann schälen. In der Pfanne goldgelb braten. Dabei je nach Vorliebe würzen mit Muskat, Rosmarin und/oder Majoran.'
+    )
+
+select * from GERICHTE
+
+-- ERDAEPFELSORTEN_GERICHTE
+insert into ERDAEPFELSORTEN_GERICHTE (ID_ERD, ID_GER)
+values
+    (2, 1),
+    (3, 1)
+
+select * from ERDAEPFELSORTEN_GERICHTE
+
+-- GERICHTE_ANEKDOTEN
+insert into GERICHTE_ANEKDOTEN (ID_GER, ID_ANEK)
+values
+    (1, 1)
+
+select * from GERICHTE_ANEKDOTEN
+
+-- ERDAEPFELSORTEN_GESCHAEFTE
+insert into ERDAEPFELSORTEN_GESCHAEFTE (ID_ERD, ID_GESCH)
+values
+    (1, 1),
+    (1, 2),
+    (2, 2),
+    (3, 1),
+    (3, 2),
+    (3, 3)
+
+select * from ERDAEPFELSORTEN_GESCHAEFTE
+
+-- ERDAEPFELSORTEN_GEBIETE
+insert into ERDAEPFELSORTEN_GEBIETE (ID_ERD, ID_GEB)
+values
+    
+    (1, 1),
+    (2, 2),
+    (3, 3),
+    (3, 4),
+    (1, 5)
+
+select * from ERDAEPFELSORTEN_GEBIETE
