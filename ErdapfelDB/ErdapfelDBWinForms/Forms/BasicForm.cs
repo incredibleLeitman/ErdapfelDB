@@ -9,10 +9,23 @@ namespace ErdapfelDBWinForms
     public class BasicForm : Form
     {
         private Point m_dragStart;
+        private string m_cursor;
 
         [Browsable(true)]
         [Category("Appearance")]
-        public string CursorImage { get; set; }
+        public string CursorImage // {get; set;}
+        {
+            get
+            {
+                return m_cursor;
+            }
+
+            set
+            {
+                m_cursor = value;
+                SetCursor();
+            }
+        }
 
         // needed for custom cursor
         [DllImport("user32.dll", SetLastError = true, CharSet = CharSet.Auto)]

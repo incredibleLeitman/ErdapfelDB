@@ -5,7 +5,7 @@
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
     <ProjectGuid>{48FF64E6-E282-438B-A7CC-3735F09AB02B}</ProjectGuid>
-    <OutputType>WinExe</OutputType>
+    <OutputType>Exe</OutputType>
     <RootNamespace>ErdapfelDBWinForms</RootNamespace>
     <AssemblyName>ErdapfelDBWinForms</AssemblyName>
     <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
@@ -30,6 +30,9 @@
     <DefineConstants>TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject />
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
@@ -97,6 +100,7 @@
     <Compile Include="Forms\Tastes.Designer.cs">
       <DependentUpon>Tastes.cs</DependentUpon>
     </Compile>
+    <Compile Include="Models\BasicModel.cs" />
     <Compile Include="Models\Anecdote.cs" />
     <Compile Include="Models\Area.cs" />
     <Compile Include="Models\Sorte.cs" />
