@@ -85,7 +85,7 @@ values
 select * from ERDAEPFELSORTEN_ANEKDOTEN
 
 -- GERICHTE
-insert into GERICHTE (NAME, DAUER, SCHWIERIGKIET, ANLEITUNG)
+insert into GERICHTE (NAME, DAUER, SCHWIERIGKEIT, ANLEITUNG)
 values
     (
         'Bratkartoffeln',
