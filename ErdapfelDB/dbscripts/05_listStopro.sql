@@ -1,161 +1,11 @@
 use ErdapfelDB
 go
 
--- ANEKDOTEN
-drop proc if exists STOPRO_LIST_ANEKDOTEN
-go
-
-create proc STOPRO_LIST_ANEKDOTEN
-as
-begin
-    begin transaction 
-    set transaction isolation level read committed /* prevent dirty reads, don't care about non repeatable */
-
-    select ID, TITEL
-    from ANEKDOTEN
-
-    if @@ROWCOUNT < 1
-    begin 
-        print 'WARNING: Table empty'
-    end
-
-    commit transaction 
-end
-go
-
-exec STOPRO_LIST_ANEKDOTEN
-go
-
--- ERDAEPFELSORTEN
-drop proc if exists STOPRO_LIST_ERDAEPFELSORTEN
-go
-
-create proc STOPRO_LIST_ERDAEPFELSORTEN
-as
-begin
-    begin transaction 
-    set transaction isolation level read committed /* prevent dirty reads, don't care about non repeatable */
-
-    select ID, NAME
-    from ERDAEPFELSORTEN
-
-    if @@ROWCOUNT < 1
-    begin 
-        print 'WARNING: Table empty'
-    end
-
-    commit transaction 
-end
-go
-
-exec STOPRO_LIST_ERDAEPFELSORTEN
-go
-
--- GEBIETE
-drop proc if exists STOPRO_LIST_GEBIETE
-go
-
-create proc STOPRO_LIST_GEBIETE
-as
-begin
-    begin transaction 
-    set transaction isolation level read committed /* prevent dirty reads, don't care about non repeatable */
-
-    select ID, REGION
-    from GEBIETE
-
-    if @@ROWCOUNT < 1
-    begin 
-        print 'WARNING: Table empty'
-    end
-
-    commit transaction 
-end
-go
-
-exec STOPRO_LIST_GEBIETE
-go
-
--- GERICHTE
-drop proc if exists STOPRO_LIST_GERICHTE
-go
-
-create proc STOPRO_LIST_GERICHTE
-as
-begin
-    begin transaction 
-    set transaction isolation level read committed /* prevent dirty reads, don't care about non repeatable */
-
-    select ID, NAME
-    from GERICHTE
-
-    if @@ROWCOUNT < 1
-    begin 
-        print 'WARNING: Table empty'
-    end
-
-    commit transaction 
-end
-go
-
-exec STOPRO_LIST_GERICHTE
-go
-
--- GESCHAEFTE
-drop proc if exists STOPRO_LIST_GESCHAEFTE
-go
-
-create proc STOPRO_LIST_GESCHAEFTE
-as
-begin
-    begin transaction 
-    set transaction isolation level read committed /* prevent dirty reads, don't care about non repeatable */
-
-    select ID, NAME
-    from GESCHAEFTE
-
-    if @@ROWCOUNT < 1
-    begin 
-        print 'WARNING: Table empty'
-    end
-
-    commit transaction 
-end
-go
-
-exec STOPRO_LIST_GESCHAEFTE
-go
-
--- GESCHMAECKER
-drop proc if exists STOPRO_LIST_GESCHMAECKER
-go
-
-create proc STOPRO_LIST_GESCHMAECKER
-as
-begin
-    begin transaction 
-    set transaction isolation level read committed /* prevent dirty reads, don't care about non repeatable */
-
-    select ID, BEZEICHNUNG
-    from GESCHMAECKER
-
-    if @@ROWCOUNT < 1
-    begin 
-        print 'WARNING: Table empty'
-    end
-
-    commit transaction 
-end
-go
-
-exec STOPRO_LIST_GESCHMAECKER
-go
-
 -- GENERIC
-drop proc if exists STOPRO_LIST
+drop proc if exists ANT_MECH_LIST_TABLE_ENTRIES
 go
 
-create proc STOPRO_LIST (@TABLENAME as varchar(255))
+create proc ANT_MECH_LIST_TABLE_ENTRIES (@TABLENAME as varchar(255))
 as
 begin
     begin transaction 
@@ -170,8 +20,17 @@ begin
 	declare @cols as varchar(max)
 	if @ACTUALTABLENAME = '[ANEKDOTEN]'
 		set @cols = 'ID, TITEL'
-	-- TODO: add more tables
-	else
+    else if @ACTUALTABLENAME = '[ERDAEPFELSORTEN]'
+		set @cols = 'ID, NAME'
+    else if @ACTUALTABLENAME = '[GEBIETE]'
+		set @cols = 'ID, REGION'
+    else if @ACTUALTABLENAME = '[GERICHTE]'
+		set @cols = 'ID, NAME'
+    else if @ACTUALTABLENAME = '[GESCHAEFTE]'
+		set @cols = 'ID, NAME'
+    else if @ACTUALTABLENAME = '[GESCHMAECKER]'
+		set @cols = 'ID, BEZEICHNUNG'
+	else 
 		print 'ERROR: Invalid Tablename: ' + @ACTUALTABLENAME
 
 	declare @sql as varchar(max)
@@ -189,4 +48,19 @@ end
 go
 
 exec STOPRO_LIST @TABLENAME = 'ANEKDOTEN'
+go
+
+exec STOPRO_LIST @TABLENAME = 'ERDAEPFELSORTEN'
+go
+
+exec STOPRO_LIST @TABLENAME = 'GEBIETE'
+go
+
+exec STOPRO_LIST @TABLENAME = 'GERICHTE'
+go
+
+exec STOPRO_LIST @TABLENAME = 'GESCHAEFTE'
+go
+
+exec STOPRO_LIST @TABLENAME = 'GESCHMAECKER'
 go
