@@ -20,7 +20,7 @@ create table GERICHTE
    DAUER int not null,
    --man könnte Schwierigkeit in einer neuen Tabelle (ID, Bezeichnung) speichern, 
    --weil die Beschreibung aussagekräftiger ist aber die Zahlen erlauben eine Sortierung
-   SCHWIERIGKIET int not null,
+   SCHWIERIGKEIT int not null,
    ANLEITUNG text not null
 )
 go	

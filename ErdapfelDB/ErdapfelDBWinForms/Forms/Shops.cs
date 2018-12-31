@@ -24,5 +24,10 @@ namespace ErdapfelDBWinForms
         {
             base.Button_Click(sender, e);
         }
+
+        private void button_click(object sender, EventArgs e)
+        {
+            base.Button_Click(sender, e);
+        }
     }
 }

@@ -56,6 +56,7 @@
             this.button9.Text = "Gerichte";
             this.button9.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.button9.UseVisualStyleBackColor = false;
+            this.button9.Click += new System.EventHandler(this.button_click);
             // 
             // button8
             // 
@@ -70,6 +71,7 @@
             this.button8.TabIndex = 23;
             this.button8.Text = "Sorten";
             this.button8.UseVisualStyleBackColor = false;
+            this.button8.Click += new System.EventHandler(this.button_click);
             // 
             // button7
             // 
@@ -84,6 +86,7 @@
             this.button7.TabIndex = 22;
             this.button7.Text = "Geschmäcker";
             this.button7.UseVisualStyleBackColor = false;
+            this.button7.Click += new System.EventHandler(this.button_click);
             // 
             // button6
             // 
@@ -98,6 +101,7 @@
             this.button6.TabIndex = 21;
             this.button6.Text = "Anekdoten";
             this.button6.UseVisualStyleBackColor = false;
+            this.button6.Click += new System.EventHandler(this.button_click);
             // 
             // groupBox1
             // 
@@ -134,6 +138,7 @@
             this.button5.TabIndex = 20;
             this.button5.Text = "Anbaugebiete";
             this.button5.UseVisualStyleBackColor = false;
+            this.button5.Click += new System.EventHandler(this.button_click);
             // 
             // button4
             // 
