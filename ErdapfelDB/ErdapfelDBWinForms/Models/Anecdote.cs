@@ -9,18 +9,19 @@ namespace ErdapfelDBWinForms.Models
         public string Lore { get; set; }
         public string Author { get; set; }
         public string Origin { get; set; }
+        public List<Sorte> Sortes { get; set; }
 
-        public Anecdote (System.Data.SqlClient.SqlDataReader i_rd, bool i_readDetails = false)
+        public Anecdote (System.Data.SqlClient.SqlDataReader i_rd, bool i_readDetails = false, int i_idx = 0)
         {
-            int idx = 0;
-            Id = i_rd.GetInt32(idx++);
-            Title = i_rd.GetString(idx++);
+            Id = i_rd.GetInt32(i_idx++);
+            Title = i_rd.GetString(i_idx++);
             if (i_readDetails)
             {
-                Lore = i_rd.GetString(idx++);
-                Author = i_rd.GetString(idx++);
-                Origin = i_rd.GetString(idx++);
+                Lore = i_rd.GetString(i_idx++);
+                Author = i_rd.GetString(i_idx++);
+                Origin = i_rd.GetString(i_idx++);
             }
+            Sortes = new List<Sorte>();
         }
 
         public override string ToString()
@@ -35,6 +36,7 @@ namespace ErdapfelDBWinForms.Models
             retVal += "Lore: " + i_dote.Lore + Environment.NewLine;
             retVal += "Author: " + i_dote.Author + Environment.NewLine;
             retVal += "Origin: " + i_dote.Origin + Environment.NewLine;
+            retVal += "Sortes:\r\n" + Sorte.ToString(i_dote.Sortes) + Environment.NewLine;
             return retVal;
         }
 

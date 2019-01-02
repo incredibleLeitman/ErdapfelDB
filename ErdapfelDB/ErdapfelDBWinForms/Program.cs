@@ -16,7 +16,7 @@ namespace ErdapfelDBWinForms
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new Sortes());
+            Application.Run(new Sortes(null));
         }
     }
 }

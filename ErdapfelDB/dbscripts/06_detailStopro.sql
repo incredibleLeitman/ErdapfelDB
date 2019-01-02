@@ -1,6 +1,10 @@
 use ErdapfelDB
 go
 
+-- deprecated (non-generic)
+drop proc if exists GET_ANEKDOTEN_DROPDOWNS
+drop proc if exists STOPRO_DETAIL
+
 -- VIEW DROPDOWN DATA
 drop proc if exists ANT_MECH_GET_DROPDOWNS_FOR_ITEM
 go
@@ -86,3 +90,7 @@ go
 
 exec ANT_MECH_GET_ALL_INFO_FOR_ITEM @TABLENAME = 'ANEKDOTEN', @ID = 3
 go
+
+-- other views not implemented yet
+-- exec ANT_MECH_GET_ALL_INFO_FOR_ITEM @TABLENAME = 'GEBIETE', @ID = 1
+--go

@@ -104,7 +104,7 @@
     <Compile Include="Models\Anecdote.cs" />
     <Compile Include="Models\Area.cs" />
     <Compile Include="Models\Sorte.cs" />
-    <Compile Include="Models\Store.cs" />
+    <Compile Include="Models\Shop.cs" />
     <Compile Include="Models\Taste.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

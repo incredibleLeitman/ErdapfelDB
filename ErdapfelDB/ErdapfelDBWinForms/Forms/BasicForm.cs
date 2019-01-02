@@ -107,27 +107,27 @@ namespace ErdapfelDBWinForms
                 }
                 else if (button.Text == "Anbaugebiete")
                 {
-                    Areas areas = new Areas();
+                    Areas areas = new Areas(null);
                     areas.Show();
                 }
                 else if (button.Text == "Anekdoten")
                 {
-                    Anecdotes anecdotes = new Anecdotes();
+                    Anecdotes anecdotes = new Anecdotes(null);
                     anecdotes.Show();
                 }
                 else if (button.Text == "Geschäfte")
                 {
-                    Shops shops = new Shops();
+                    Shops shops = new Shops(null);
                     shops.Show();
                 }
                 else if (button.Text == "Gerichte")
                 {
-                    Recipes recipes = new Recipes();
+                    Recipes recipes = new Recipes(null);
                     recipes.Show();
                 }
                 else if (button.Text == "Sorten")
                 {
-                    Sortes sortes = new Sortes();
+                    Sortes sortes = new Sortes(null);
                     sortes.Show();
                 }
                 else if (button.Text == "Geschmäcker")
