@@ -3,9 +3,10 @@ using System.Collections.Generic;
 
 namespace ErdapfelDBWinForms.Models
 {
-    class Taste : BasicModel
+    public class Taste : BasicModel
     {
         public string Name { get; set; }
+        public List<Sorte> Sortes { get; set; }
 
         public Taste(System.Data.SqlClient.SqlDataReader i_rd, bool i_readDetails = false, int i_idx = 0)
         {
@@ -14,6 +15,8 @@ namespace ErdapfelDBWinForms.Models
             if (i_readDetails)
             {
             }
+
+            Sortes = new List<Sorte>();
         }
 
         public override string ToString()
@@ -25,6 +28,7 @@ namespace ErdapfelDBWinForms.Models
         {
             string retVal = "ID: " + i_taste.Id + Environment.NewLine;
             retVal += "Name: " + i_taste.Name + Environment.NewLine;
+            retVal += "Sortes:\r\n" + Sorte.ToString(i_taste.Sortes) + Environment.NewLine;
             return retVal;
         }
 

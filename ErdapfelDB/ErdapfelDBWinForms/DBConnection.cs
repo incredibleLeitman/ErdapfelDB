@@ -122,10 +122,34 @@ namespace ErdapfelDBWinForms
                         }
                     }
 
+                    // TODO: use generic method?
                     if (i_type == typeof(Anecdote))
                     {
-                        // TODO: use generic method?
                         ((Anecdote)model).Sortes = listForTypes[typeof(Sorte)].Cast<Sorte>().ToList();
+                    }
+                    else if (i_type == typeof(Area))
+                    {
+                        ((Area)model).Sortes = listForTypes[typeof(Sorte)].Cast<Sorte>().ToList();
+                    }
+                    else if (i_type == typeof(Recipe))
+                    {
+                        ((Recipe)model).Anecdotes = listForTypes[typeof(Anecdote)].Cast<Anecdote>().ToList();
+                        ((Recipe)model).Sortes = listForTypes[typeof(Sorte)].Cast<Sorte>().ToList();
+                    }
+                    else if (i_type == typeof(Shop))
+                    {
+                        ((Shop)model).Sortes = listForTypes[typeof(Sorte)].Cast<Sorte>().ToList();
+                    }
+                    else if (i_type == typeof(Sorte))
+                    {
+                        ((Sorte)model).Anecdotes = listForTypes[typeof(Anecdote)].Cast<Anecdote>().ToList();
+                        ((Sorte)model).Areas = listForTypes[typeof(Area)].Cast<Area>().ToList();
+                        ((Sorte)model).Shops = listForTypes[typeof(Shop)].Cast<Shop>().ToList();
+                        ((Sorte)model).Tastes = listForTypes[typeof(Taste)].Cast<Taste>().ToList();
+                    }
+                    else if (i_type == typeof(Taste))
+                    {
+                        ((Taste)model).Sortes = listForTypes[typeof(Sorte)].Cast<Sorte>().ToList();
                     }
                 }
             }

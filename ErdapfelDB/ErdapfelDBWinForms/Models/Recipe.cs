@@ -12,6 +12,8 @@ namespace ErdapfelDBWinForms.Models
         public int Duration { get; set; }
         public int Difficulty { get; set; }
         public string Instructions { get; set; }
+        public List<Anecdote> Anecdotes { get; set; }
+        public List<Sorte> Sortes { get; set; }
 
         public Recipe (System.Data.SqlClient.SqlDataReader i_rd, bool i_readDetails = false, int i_idx = 0)
         {
@@ -23,6 +25,9 @@ namespace ErdapfelDBWinForms.Models
                 Difficulty = i_rd.GetInt32(i_idx++);
                 Instructions = i_rd.GetString(i_idx++);
             }
+
+            Anecdotes = new List<Anecdote>();
+            Sortes = new List<Sorte>();
         }
 
         public override string ToString ()
@@ -37,6 +42,8 @@ namespace ErdapfelDBWinForms.Models
             retVal += "Dauer: " + i_recipe.Duration + Environment.NewLine;
             retVal += "Schwierigkeit: " + i_recipe.Difficulty + Environment.NewLine;
             retVal += "Anleitung: " + i_recipe.Instructions + Environment.NewLine;
+            retVal += "Anekdoten:\r\n" + Anecdote.ToString(i_recipe.Anecdotes) + Environment.NewLine;
+            retVal += "Sortes:\r\n" + Sorte.ToString(i_recipe.Sortes) + Environment.NewLine;
             return retVal;
         }
 

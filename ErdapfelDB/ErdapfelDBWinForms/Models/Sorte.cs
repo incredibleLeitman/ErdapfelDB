@@ -9,7 +9,10 @@ namespace ErdapfelDBWinForms.Models
         public string Attribute { get; set; }
         public int Weight { get; set; }
         public int Size { get; set; }
-        public Area Area { get; set; }
+        public List<Area> Areas { get; set; }
+        public List<Anecdote> Anecdotes { get; set; }
+        public List<Shop> Shops { get; set; }
+        public List<Taste> Tastes { get; set; }
 
         public Sorte (System.Data.SqlClient.SqlDataReader i_rd, bool i_readDetails = false, int i_idx = 0)
         {
@@ -21,6 +24,11 @@ namespace ErdapfelDBWinForms.Models
                 Weight = i_rd.GetInt32(i_idx++);
                 Size = i_rd.GetInt32(i_idx++);
             }
+
+            Areas = new List<Area>();
+            Anecdotes = new List<Anecdote>();
+            Shops = new List<Shop>();
+            Tastes = new List<Taste>();
         }
 
         public override string ToString()
@@ -28,13 +36,17 @@ namespace ErdapfelDBWinForms.Models
             return Name;
         }
 
-        public static string ToString(Sorte i_dote)
+        public static string ToString(Sorte i_sorte)
         {
-            string retVal = "ID: " + i_dote.Id + Environment.NewLine;
-            retVal += "Name: " + i_dote.Name + Environment.NewLine;
-            retVal += "Attribute: " + i_dote.Attribute + Environment.NewLine;
-            retVal += "Weight: " + i_dote.Weight + Environment.NewLine;
-            retVal += "Size: " + i_dote.Size + Environment.NewLine;
+            string retVal = "ID: " + i_sorte.Id + Environment.NewLine;
+            retVal += "Name: " + i_sorte.Name + Environment.NewLine;
+            retVal += "Attribute: " + i_sorte.Attribute + Environment.NewLine;
+            retVal += "Weight: " + i_sorte.Weight + Environment.NewLine;
+            retVal += "Size: " + i_sorte.Size + Environment.NewLine;
+            retVal += "Gebiete:\r\n" + Area.ToString(i_sorte.Areas) + Environment.NewLine;
+            retVal += "Anekdoten:\r\n" + Anecdote.ToString(i_sorte.Anecdotes) + Environment.NewLine;
+            retVal += "Geschäfte:\r\n" + Shop.ToString(i_sorte.Shops) + Environment.NewLine;
+            retVal += "Geschmäcker:\r\n" + Taste.ToString(i_sorte.Tastes) + Environment.NewLine;
             return retVal;
         }
 

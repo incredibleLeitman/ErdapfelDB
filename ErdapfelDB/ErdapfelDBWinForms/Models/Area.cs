@@ -8,6 +8,7 @@ namespace ErdapfelDBWinForms.Models
         public string Region { get; set; }
         public string Country { get; set; }
         public string Affinity { get; set; }
+        public List<Sorte> Sortes { get; set; }
 
         public Area(System.Data.SqlClient.SqlDataReader i_rd, bool i_readDetails = false, int i_idx = 0)
         {
@@ -18,6 +19,8 @@ namespace ErdapfelDBWinForms.Models
                 Country = i_rd.GetString(i_idx++);
                 Affinity = i_rd.GetString(i_idx++);
             }
+
+            Sortes = new List<Sorte>();
         }
 
         public override string ToString()
@@ -31,6 +34,7 @@ namespace ErdapfelDBWinForms.Models
             retVal += "Region: " + i_area.Region + Environment.NewLine;
             retVal += "Country: " + i_area.Country + Environment.NewLine;
             retVal += "Affinity: " + i_area.Affinity + Environment.NewLine;
+            retVal += "Sortes:\r\n" + Sorte.ToString(i_area.Sortes) + Environment.NewLine;
             return retVal;
         }
 

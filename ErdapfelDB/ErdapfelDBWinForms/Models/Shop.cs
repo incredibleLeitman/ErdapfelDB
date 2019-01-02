@@ -10,6 +10,7 @@ namespace ErdapfelDBWinForms.Models
     {
         public string Name { get; set; }
         public int Tolerance { get; set; }
+        public List<Sorte> Sortes { get; set; }
 
         public Shop (System.Data.SqlClient.SqlDataReader i_rd, bool i_readDetails = false, int i_idx = 0)
         {
@@ -19,6 +20,8 @@ namespace ErdapfelDBWinForms.Models
             {
                 Tolerance = i_rd.GetInt32(i_idx++);
             }
+
+            Sortes = new List<Sorte>();
         }
 
         public override string ToString()

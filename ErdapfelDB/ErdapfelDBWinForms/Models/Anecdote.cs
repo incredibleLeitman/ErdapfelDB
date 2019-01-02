@@ -21,6 +21,7 @@ namespace ErdapfelDBWinForms.Models
                 Author = i_rd.GetString(i_idx++);
                 Origin = i_rd.GetString(i_idx++);
             }
+
             Sortes = new List<Sorte>();
         }
 
