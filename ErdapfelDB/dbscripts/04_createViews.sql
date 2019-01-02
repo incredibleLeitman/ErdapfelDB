@@ -1,6 +1,10 @@
 use ErdapfelDB
 go
 
+-- deprecated
+drop view if exists VIEW_ANEKDOTEN_DROPDOWNS
+go
+
 -- DROPDOWNS FOR ANEKDOTEN
 drop view if exists VISION_OF_ANEKDOTEN_DROPDOWNS
 go
