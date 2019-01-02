@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
+using System.Linq;
 using ErdapfelDBWinForms.Models;
 
 namespace ErdapfelDBWinForms
@@ -18,6 +19,16 @@ namespace ErdapfelDBWinForms
             { typeof(Recipe), "GERICHTE" },
             { typeof(Taste), "GESCHMAECKER" },
             { typeof(Shop), "GESCHAEFTE" }
+        };
+
+        private static Dictionary<string, Type> TypeForTable = new Dictionary<string, Type>
+        {
+            { "ANEKDOTEN", typeof(Anecdote) },
+            { "ERDAEPFELSORTEN", typeof(Sorte) },
+            { "GEBIETE", typeof(Area) },
+            { "GERICHTE", typeof(Recipe) },
+            { "GESCHMAECKER", typeof(Taste) },
+            { "GESCHAEFTE", typeof(Shop) }
         };
 
         private static readonly Lazy<DBConnection> lazy = new Lazy<DBConnection>(() => new DBConnection());
@@ -57,6 +68,12 @@ namespace ErdapfelDBWinForms
             return list;
         }
 
+        static public T GetItemForID<T>(Type i_type, int i_id)
+        {
+            BasicModel model = GetItemForID(i_type, i_id);
+            return (T)Convert.ChangeType(model, typeof(T));
+        }
+
         static public BasicModel GetItemForID (Type i_type, int i_id)
         {
             BasicModel model = null;
@@ -76,7 +93,17 @@ namespace ErdapfelDBWinForms
                 conn.Open();
                 using (SqlDataReader rd = cmd.ExecuteReader()) // execute
                 {
-                    List<Sorte> sortes = new List<Sorte>();
+                    Dictionary<Type, List<BasicModel>> listForTypes = new Dictionary<Type, List<BasicModel>>
+                    {
+                        //{ typeof(Anecdote), new List<Anecdote>() }
+                        { typeof(Anecdote), new List<BasicModel>() },
+                        { typeof(Area), new List<BasicModel>() },
+                        { typeof(Recipe), new List<BasicModel>() },
+                        { typeof(Shop), new List<BasicModel>() },
+                        { typeof(Sorte), new List<BasicModel>() },
+                        { typeof(Taste), new List<BasicModel>() }
+                    };
+                    
                     while (rd.Read()) // read data
                     {
                         model = ((BasicModel)Activator.CreateInstance(i_type, rd, false, 0));
@@ -84,22 +111,24 @@ namespace ErdapfelDBWinForms
                         {
                             while (rd.Read())
                             {
-                                if (rd.GetString(0) == "ERDAEPFELSORTEN")
+                                string tablename = rd.GetString(0);
+                                if (TypeForTable.ContainsKey(tablename) == false)
                                 {
-                                    Sorte sorte = new Sorte(rd, false, 1);
-                                    sortes.Add(sorte);
+                                    throw new NotImplementedException("TODO: implement generic GetAllModelsOfType for table: " + tablename);
                                 }
+                                Type type = TypeForTable[tablename];
+                                listForTypes[type].Add((BasicModel)Activator.CreateInstance(type, rd, false, 1));
                             }
                         }
                     }
 
                     if (i_type == typeof(Anecdote))
                     {
-                        ((Anecdote)model).Sortes = sortes;
+                        // TODO: use generic method?
+                        ((Anecdote)model).Sortes = listForTypes[typeof(Sorte)].Cast<Sorte>().ToList();
                     }
                 }
             }
-            Console.WriteLine("Item:\r\n" + model.ToString());
             return model;
         }
     }
