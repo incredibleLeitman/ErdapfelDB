@@ -5,38 +5,39 @@ use ErdapfelDB
 drop trigger if exists MICRO_AGGRESSION_CHECK_VALUES
 go
 
---TODO: check also Geschäfte Ertäglichkeit
+--TODO: MICRO_AGGRESSION_CHECK also for Geschäfte Ertäglichkeit
 create trigger MICRO_AGGRESSION_CHECK_VALUES
 	on dbo.GERICHTE 
 	after insert, update
 	as
+	begin
+		--print('in trigger')
+		declare CURSE_CHECK_GERICHTE cursor
+			forward_only read_only 
+		for
+			select ID, SCHWIERIGKEIT
+			from GERICHTE
+		declare @ID int
+		declare @SCHWIERIGKEIT int
+		open CURSE_CHECK_GERICHTE
+		fetch next from CURSE_CHECK_GERICHTE
+		into @ID, @SCHWIERIGKEIT
+
+		while @@fetch_status = 0
 		begin
-			declare CURSE_CHECK_GERICHTE cursor
-				forward_only read_only 
-			for
-				select ID, SCHWIERIGKEIT
-				from GERICHTE
-			declare @ID int
-			declare @SCHWIERIGKEIT int
-			open CURSE_CHECK_GERICHTE
+			if @SCHWIERIGKEIT not between 1 and 9
+				begin
+				declare @msg varchar(255) = 'Wrong value (' + cast(@SCHWIERIGKEIT as varchar(10)) + ') for id = ' + cast(@ID as varchar(10)) + 
+					'. Level of difficulty must be between 1 and 9.';
+				throw 51000, @msg, 1;
+				end
 			fetch next from CURSE_CHECK_GERICHTE
 			into @ID, @SCHWIERIGKEIT
-
-			while @@fetch_status = 0
-			begin
-				if @SCHWIERIGKEIT not between 1 and 9
-					begin
-					declare @msg varchar(255) = 'Wrong value (' + cast(@SCHWIERIGKEIT as varchar(10)) + ') for id = ' + cast(@ID as varchar(10)) + 
-						'. Level of difficulty must be between 1 and 9.';
-					throw 51000, @msg, 1;
-					end
-				fetch next from CURSE_CHECK_GERICHTE
-				into @ID, @SCHWIERIGKEIT
-			end
-
-			close CURSE_CHECK_GERICHTE
-			deallocate CURSE_CHECK_GERICHTE
 		end
+		--print('closing cursor')
+		close CURSE_CHECK_GERICHTE
+		deallocate CURSE_CHECK_GERICHTE
+	end
 go
 
 drop proc if exists ANT_MECH_INSERT_GERICHTE
@@ -52,8 +53,11 @@ begin
 		commit transaction
 	end try
 	begin catch
-		throw
+		--throw
+		SELECT ERROR_MESSAGE() AS ErrorMessage;
+		if @@TRANCOUNT > 0	
 		begin
+			--print('rollback')
 			rollback transaction
 		end
 	end catch
@@ -70,21 +74,26 @@ begin
 	set transaction isolation level read committed /* prevent dirty reads, don't care about non repeatable */
 	begin try
 		if (select count(ID) from GERICHTE where ID = @ID) = 0
-			begin
+		begin
 			declare @msg varchar(255) = 'Given ID (' + cast(@ID as varchar(10)) + ') does not exist, try again.';
 			throw 51000, @msg, 1
-			end
+		end
 		else
 		begin
+			--print('update')
 			update GERICHTE
 			set NAME = @NAME, DAUER = @DAUER, SCHWIERIGKEIT = @SCHWIERIGKEIT, ANLEITUNG = @ANLEITUNG
 			where ID = @ID
+			--print('commit trans')
 			commit transaction
 		end
 	end try
 	begin catch
-		throw
+		--throw
+		SELECT ERROR_MESSAGE() AS ErrorMessage;
+		if @@TRANCOUNT > 0	
 		begin
+			--print('rollback')
 			rollback transaction
 		end
 	end catch
