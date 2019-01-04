@@ -92,7 +92,25 @@ values
         45,
         3,
         'Kartoffeln kochen, dann schälen. In der Pfanne goldgelb braten. Dabei je nach Vorliebe würzen mit Muskat, Rosmarin und/oder Majoran.'
-    )
+    ),
+	(
+		'Gestampfte Bratkartoffeln',
+		45,
+		5,
+		'Ganze, ungeschälte Kartoffeln im Salzwasser fertig kochen. Die heißen Kartoffeln schälen und in feine Scheiben schneiden. Zwiebel schälen und genauso in dünne Scheiben schneiden. In einer Pfanne Öl erhitzen und Zwiebeln schnell anrösten. Kartoffeln dazugeben, mit Salz und Pfeffer abschmecken und gut vermischen. Zugedeckt so lange rösten, bis die Kartoffeln unten leicht gelb werden. Kartoffeln mit der Suppe ablöschen und noch einmal kurz anrösten. Gestampfte Bratkartoffeln mit Petersille bestreuen und servieren.'
+	),
+	(
+		'Klassischer Erdäpfelsalat',
+		20,
+		2,
+		'Erdäpfel mit der Schale kochen. Anschließend schälen und noch warm dünnblättrig in eine große Schüssel schneiden. Nun die Suppe erwärmen und sofort zu den Erdäpfeln geben. Mit Essig, Öl, Zwiebeln, Salz und Pfeffer würzen und so lange unterrühren, bis er eine sämige Bindung bekommt. Zum Schluss nach Belieben mit Senf und Zucker abschmecken.'
+	),
+	(
+		'Erdäpfelknödel',
+		45,
+		6,
+		'Erdäpfel mit der Schale kochen. Abschütten, schälen und noch heiß durch eine Presse drücken. Auf einer bemehlten Arbeitsfläche mit den restlichen Zutaten verkneten. Eine Rolle formen und für ungefähr 1/2 Stunde abgedeckt bei Zimmertemperatur ruhen lassen. Von der Rolle gleich große Stücke abschneiden und zu Knödeln formen. In einem großen Topf Wasser zum Kochen bringen und salzen. Die Knödeln hineingeben und für ungefähr 15-20 Minuten leicht köcheln lassen. Erdäpfelknödel servieren.'
+	)
 
 select * from GERICHTE
 
@@ -100,7 +118,12 @@ select * from GERICHTE
 insert into ERDAEPFELSORTEN_GERICHTE (ID_ERD, ID_GER)
 values
     (2, 1),
-    (3, 1)
+    (3, 1),
+	(2, 2),
+	(3, 2),
+	(2, 3),
+	(3, 3),
+	(1, 4)
 
 select * from ERDAEPFELSORTEN_GERICHTE
 

@@ -12,6 +12,8 @@ drop table if exists
 	GESCHMAECKER, GEBIETE, GESCHAEFTE, ANEKDOTEN
 go
 
+drop trigger if exists MICRO_AGGRESSION_CHECK_VALUES
+go
 if object_id(N'dbo.GERICHTE', N'U') IS NULL
 create table GERICHTE
 (
