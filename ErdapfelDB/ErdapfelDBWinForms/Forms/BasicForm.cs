@@ -132,7 +132,8 @@ namespace ErdapfelDBWinForms
                 }
                 else if (button.Text == "Geschmäcker")
                 {
-                    throw new NotImplementedException("Geschmäcker not implemented yet");
+                    Tastes tastes = new Tastes(null);
+                    tastes.Show();
                 }
             }
         }

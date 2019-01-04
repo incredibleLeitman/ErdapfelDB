@@ -34,6 +34,7 @@
             this.button6 = new System.Windows.Forms.Button();
             this.button5 = new System.Windows.Forms.Button();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.label2 = new System.Windows.Forms.Label();
             this.listBox1 = new System.Windows.Forms.ListBox();
             this.button4 = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
@@ -41,7 +42,8 @@
             this.button1 = new System.Windows.Forms.Button();
             this.button10 = new System.Windows.Forms.Button();
             this.textBox1 = new System.Windows.Forms.TextBox();
-            this.label2 = new System.Windows.Forms.Label();
+            this.m_buttonAdd = new System.Windows.Forms.Button();
+            this.m_buttonEdit = new System.Windows.Forms.Button();
             this.groupBox1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -117,6 +119,15 @@
             this.groupBox1.TabIndex = 30;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Details";
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Location = new System.Drawing.Point(6, 18);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(45, 16);
+            this.label2.TabIndex = 0;
+            this.label2.Text = "label2";
             // 
             // listBox1
             // 
@@ -195,14 +206,27 @@
             this.textBox1.Size = new System.Drawing.Size(184, 26);
             this.textBox1.TabIndex = 50;
             // 
-            // label2
+            // m_buttonAdd
             // 
-            this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(6, 18);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(45, 16);
-            this.label2.TabIndex = 0;
-            this.label2.Text = "label2";
+            this.m_buttonAdd.Location = new System.Drawing.Point(313, 163);
+            this.m_buttonAdd.Name = "m_buttonAdd";
+            this.m_buttonAdd.Size = new System.Drawing.Size(23, 23);
+            this.m_buttonAdd.TabIndex = 53;
+            this.m_buttonAdd.Text = "+";
+            this.m_buttonAdd.UseVisualStyleBackColor = true;
+            this.m_buttonAdd.Click += new System.EventHandler(this.m_buttonAdd_Click);
+            // 
+            // m_buttonEdit
+            // 
+            this.m_buttonEdit.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("m_buttonEdit.BackgroundImage")));
+            this.m_buttonEdit.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
+            this.m_buttonEdit.Enabled = false;
+            this.m_buttonEdit.Location = new System.Drawing.Point(342, 163);
+            this.m_buttonEdit.Name = "m_buttonEdit";
+            this.m_buttonEdit.Size = new System.Drawing.Size(23, 23);
+            this.m_buttonEdit.TabIndex = 54;
+            this.m_buttonEdit.UseVisualStyleBackColor = true;
+            this.m_buttonEdit.Click += new System.EventHandler(this.m_buttonAdd_Click);
             // 
             // Recipes
             // 
@@ -211,6 +235,8 @@
             this.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("$this.BackgroundImage")));
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.ClientSize = new System.Drawing.Size(832, 543);
+            this.Controls.Add(this.m_buttonEdit);
+            this.Controls.Add(this.m_buttonAdd);
             this.Controls.Add(this.button1);
             this.Controls.Add(this.button10);
             this.Controls.Add(this.textBox1);
@@ -248,5 +274,7 @@
         private System.Windows.Forms.Button button10;
         private System.Windows.Forms.TextBox textBox1;
         private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Button m_buttonAdd;
+        private System.Windows.Forms.Button m_buttonEdit;
     }
 }

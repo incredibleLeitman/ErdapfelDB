@@ -106,7 +106,7 @@ namespace ErdapfelDBWinForms
                     
                     while (rd.Read()) // read data
                     {
-                        model = ((BasicModel)Activator.CreateInstance(i_type, rd, false, 0));
+                        model = ((BasicModel)Activator.CreateInstance(i_type, rd, true, 0));
                         while (rd.NextResult())
                         {
                             while (rd.Read())
@@ -154,6 +154,41 @@ namespace ErdapfelDBWinForms
                 }
             }
             return model;
+        }
+
+        static public void InsertRecipe(Recipe i_recipe)
+        {
+            using (SqlConnection conn = new SqlConnection(ConnectionString))
+            using (SqlCommand cmd = conn.CreateCommand())
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.CommandText = "ANT_MECH_INSERT_GERICHTE";
+                cmd.Parameters.AddWithValue("NAME", i_recipe.Name);
+                cmd.Parameters.AddWithValue("DAUER", i_recipe.Duration);
+                cmd.Parameters.AddWithValue("SCHWIERIGKEIT", i_recipe.Difficulty);
+                cmd.Parameters.AddWithValue("ANLEITUNG", i_recipe.Instructions);
+
+                conn.Open();
+                int rows = cmd.ExecuteNonQuery();
+            }
+        }
+
+        static public void UpdateRecipe(Recipe i_recipe)
+        {
+            using (SqlConnection conn = new SqlConnection(ConnectionString))
+            using (SqlCommand cmd = conn.CreateCommand())
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.CommandText = "ANT_MECH_UPDATE_GERICHTE";
+                cmd.Parameters.AddWithValue("ID", i_recipe.Id);
+                cmd.Parameters.AddWithValue("NAME", i_recipe.Name);
+                cmd.Parameters.AddWithValue("DAUER", i_recipe.Duration);
+                cmd.Parameters.AddWithValue("SCHWIERIGKEIT", i_recipe.Difficulty);
+                cmd.Parameters.AddWithValue("ANLEITUNG", i_recipe.Instructions);
+
+                conn.Open();
+                int rows = cmd.ExecuteNonQuery();
+            }
         }
     }
 }

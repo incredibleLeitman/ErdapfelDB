@@ -15,7 +15,14 @@ namespace ErdapfelDBWinForms.Models
         public List<Anecdote> Anecdotes { get; set; }
         public List<Sorte> Sortes { get; set; }
 
+        public Recipe()
+        {
+            Anecdotes = new List<Anecdote>();
+            Sortes = new List<Sorte>();
+        }
+
         public Recipe (System.Data.SqlClient.SqlDataReader i_rd, bool i_readDetails = false, int i_idx = 0)
+            :this()
         {
             Id = i_rd.GetInt32(i_idx++);
             Name = i_rd.GetString(i_idx++);

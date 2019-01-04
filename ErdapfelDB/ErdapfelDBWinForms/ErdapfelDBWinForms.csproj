@@ -82,6 +82,12 @@
     <Compile Include="Forms\Recipes.Designer.cs">
       <DependentUpon>Recipes.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\RecipesAdd.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\RecipesAdd.Designer.cs">
+      <DependentUpon>RecipesAdd.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\Shops.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -124,11 +130,17 @@
     <EmbeddedResource Include="Forms\Recipes.resx">
       <DependentUpon>Recipes.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Forms\RecipesAdd.resx">
+      <DependentUpon>RecipesAdd.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Forms\Shops.resx">
       <DependentUpon>Shops.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Sortes.resx">
       <DependentUpon>Sortes.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Tastes.resx">
+      <DependentUpon>Tastes.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
