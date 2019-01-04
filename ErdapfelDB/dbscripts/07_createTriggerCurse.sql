@@ -5,8 +5,9 @@ use ErdapfelDB
 drop trigger if exists MICRO_AGGRESSION_CHECK_VALUES
 go
 
+--TODO: check also Geschäfte Ertäglichkeit
 create trigger MICRO_AGGRESSION_CHECK_VALUES
-	on dbo.GERICHTE --check also Geschäfte Ertäglichkeit
+	on dbo.GERICHTE 
 	after insert, update
 	as
 		begin
@@ -23,10 +24,12 @@ create trigger MICRO_AGGRESSION_CHECK_VALUES
 
 			while @@fetch_status = 0
 			begin
-				--print(@SCHWIERIGKEIT)
-				--rollback? or add trigger to remove the value?
 				if @SCHWIERIGKEIT not between 1 and 9
-					raiserror('Level of difficulty must be between 1 and 9. Please update the value %d, id=%d.', 16, 1, @SCHWIERIGKEIT, @ID) 
+					begin
+					declare @msg varchar(255) = 'Wrong value (' + cast(@SCHWIERIGKEIT as varchar(10)) + ') for id = ' + cast(@ID as varchar(10)) + 
+						'. Level of difficulty must be between 1 and 9.';
+					throw 51000, @msg, 1;
+					end
 				fetch next from CURSE_CHECK_GERICHTE
 				into @ID, @SCHWIERIGKEIT
 			end
@@ -36,18 +39,58 @@ create trigger MICRO_AGGRESSION_CHECK_VALUES
 		end
 go
 
---  tesing, change insert/update to stopro
-insert into GERICHTE (NAME, DAUER, SCHWIERIGKEIT, ANLEITUNG)
-values
-    (
-        'Bratkartoffeln',
-        45,
-        5,
-        'Kartoffeln kochen, dann schälen. In der Pfanne goldgelb braten. Dabei je nach Vorliebe würzen mit Muskat, Rosmarin und/oder Majoran.'
-    ),
-	(
-        'Bratkartoffeln',
-        45,
-        0,
-        'Kartoffeln kochen, dann schälen. In der Pfanne goldgelb braten. Dabei je nach Vorliebe würzen mit Muskat, Rosmarin und/oder Majoran.'
-    )
+drop proc if exists ANT_MECH_INSERT_GERICHTE
+go
+
+create proc ANT_MECH_INSERT_GERICHTE (@NAME varchar(50), @DAUER int, @SCHWIERIGKEIT int, @ANLEITUNG text)
+as
+begin
+    begin transaction 
+	set transaction isolation level read committed /* prevent dirty reads, don't care about non repeatable */
+	begin try
+		insert into GERICHTE (NAME, DAUER, SCHWIERIGKEIT, ANLEITUNG) values (@NAME, @DAUER, @SCHWIERIGKEIT, @ANLEITUNG)
+		commit transaction
+	end try
+	begin catch
+		throw
+		begin
+			rollback transaction
+		end
+	end catch
+end
+go
+
+drop proc if exists ANT_MECH_UPDATE_GERICHTE
+go
+
+create proc ANT_MECH_UPDATE_GERICHTE (@ID int, @NAME varchar(50), @DAUER int, @SCHWIERIGKEIT int, @ANLEITUNG text)
+as
+begin
+    begin transaction 
+	set transaction isolation level read committed /* prevent dirty reads, don't care about non repeatable */
+	begin try
+		if (select count(ID) from GERICHTE where ID = @ID) = 0
+			begin
+			declare @msg varchar(255) = 'Given ID (' + cast(@ID as varchar(10)) + ') does not exist, try again.';
+			throw 51000, @msg, 1
+			end
+		else
+		begin
+			update GERICHTE
+			set NAME = @NAME, DAUER = @DAUER, SCHWIERIGKEIT = @SCHWIERIGKEIT, ANLEITUNG = @ANLEITUNG
+			where ID = @ID
+			commit transaction
+		end
+	end try
+	begin catch
+		throw
+		begin
+			rollback transaction
+		end
+	end catch
+end
+go
+
+exec ANT_MECH_UPDATE_GERICHTE 60, 'erdnew', 1, 15, 'textnew'
+exec ANT_MECH_INSERT_GERICHTE 'erd', 10, 50, 'text'
+
