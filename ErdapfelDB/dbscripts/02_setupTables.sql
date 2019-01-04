@@ -13,7 +13,10 @@ drop table if exists
 go
 
 drop trigger if exists MICRO_AGGRESSION_CHECK_VALUES
+drop trigger if exists MICRO_AGGRESSION_CHECK_SCHWIERIGKEIT
+drop trigger if exists MICRO_AGGRESSION_CHECK_ERTRAEGLICHKEIT
 go
+
 if object_id(N'dbo.GERICHTE', N'U') IS NULL
 create table GERICHTE
 (
