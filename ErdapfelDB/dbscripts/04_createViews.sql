@@ -195,3 +195,6 @@ from (
 	
 ) as temp
 go
+
+select * from VISION_OF_ERDAEPFELSORTEN_DROPDOWNS
+go
