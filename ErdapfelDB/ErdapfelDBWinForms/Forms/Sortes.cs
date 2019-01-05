@@ -16,7 +16,18 @@ namespace ErdapfelDBWinForms
             List<BasicModel> list = DBConnection.GetAllModelsOfType(typeof(Sorte));
             listBox1.Items.AddRange(list.ToArray());
 
-            listBox1.SelectedItem = i_sorte;
+            //listBox1.SelectedItem = i_sorte;
+            if (i_sorte != null)
+            {
+                foreach (object item in listBox1.Items)
+                {
+                    if (item.ToString().Equals(i_sorte.Name))
+                    {
+                        listBox1.SelectedItem = item;
+                        break;
+                    }
+                }
+            }
         }
 
         protected override void OnPaint (PaintEventArgs e)

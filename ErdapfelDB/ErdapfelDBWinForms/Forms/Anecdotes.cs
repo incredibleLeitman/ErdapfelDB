@@ -17,7 +17,18 @@ namespace ErdapfelDBWinForms
             List<BasicModel> list = DBConnection.GetAllModelsOfType(typeof(Anecdote));
             listBox1.Items.AddRange(list.ToArray());
 
-            listBox1.SelectedItem = i_dote;
+            //listBox1.SelectedItem = i_dote;
+            if (i_dote != null)
+            {
+                foreach (object item in listBox1.Items)
+                {
+                    if (item.ToString().Equals(i_dote.Title))
+                    {
+                        listBox1.SelectedItem = item;
+                        break;
+                    }
+                }
+            }
         }
 
         private void button_click(object sender, EventArgs e)
