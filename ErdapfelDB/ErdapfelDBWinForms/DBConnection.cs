@@ -42,6 +42,12 @@ namespace ErdapfelDBWinForms
             }*/
         }
 
+        static public List<T> GetAllModelsOfType<T>()
+        {
+            List<BasicModel> models = GetAllModelsOfType(typeof(T));
+            return models.Cast<T>().ToList();
+        }
+
         static public List<BasicModel> GetAllModelsOfType(Type i_type)
         {
             List<BasicModel> list = new List<BasicModel>();
@@ -169,8 +175,27 @@ namespace ErdapfelDBWinForms
                 cmd.Parameters.AddWithValue("SCHWIERIGKEIT", i_recipe.Difficulty);
                 cmd.Parameters.AddWithValue("ANLEITUNG", i_recipe.Instructions);
 
+                //cmd.Parameters.AddWithValue("STRING_ANEK", String.Join(",", i_recipe.Anecdotes));
+                //cmd.Parameters.AddWithValue("STRING_ERD", String.Join(",", i_recipe.Sortes));
+                string idstring = "";
+                foreach (Anecdote dote in i_recipe.Anecdotes)
+                {
+                    idstring += dote.Id + ",";
+                }
+                if (idstring.Length > 0) idstring = idstring.Substring(0, idstring.Length - 1); // remove last ","
+                cmd.Parameters.AddWithValue("STRING_ANEK", idstring);
+
+                idstring = "";
+                foreach (Sorte sorte in i_recipe.Sortes)
+                {
+                    idstring += sorte.Id + ",";
+                }
+                if (idstring.Length > 0) idstring = idstring.Substring(0, idstring.Length - 1); // remove last ","
+                cmd.Parameters.AddWithValue("STRING_ERD", idstring);
+
                 conn.Open();
                 int rows = cmd.ExecuteNonQuery();
+                Console.WriteLine("updated: " + rows + " Rows.");
             }
         }
 
