@@ -78,13 +78,13 @@ begin
 		commit transaction
 	end try
 	begin catch
-		--throw
-		SELECT ERROR_MESSAGE() AS ErrorMessage;
+		--SELECT ERROR_MESSAGE() AS ErrorMessage;
 		if @@TRANCOUNT > 0	
 		begin
 			--print('rollback')
 			rollback transaction
 		end
+		;throw
 	end catch
 end
 go
@@ -114,13 +114,13 @@ begin
 		end
 	end try
 	begin catch
-		--throw
-		SELECT ERROR_MESSAGE() AS ErrorMessage;
+		--SELECT ERROR_MESSAGE() AS ErrorMessage;
 		if @@TRANCOUNT > 0	
 		begin
 			--print('rollback')
 			rollback transaction
 		end
+		;throw
 	end catch
 end
 go
@@ -164,13 +164,13 @@ begin
 		commit transaction
 	end try
 	begin catch
-		--throw
-		SELECT ERROR_MESSAGE() AS ErrorMessage;
+		--SELECT ERROR_MESSAGE() AS ErrorMessage;
 		if @@TRANCOUNT > 0	
 		begin
 			--print('rollback')
 			rollback transaction
 		end
+		;throw
 	end catch
 end
 go
@@ -200,13 +200,13 @@ begin
 		end
 	end try
 	begin catch
-		--throw
-		SELECT ERROR_MESSAGE() AS ErrorMessage;
+		--SELECT ERROR_MESSAGE() AS ErrorMessage;
 		if @@TRANCOUNT > 0	
 		begin
 			--print('rollback')
 			rollback transaction
 		end
+		;throw
 	end catch
 end
 go
