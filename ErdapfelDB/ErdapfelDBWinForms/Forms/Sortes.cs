@@ -3,6 +3,7 @@ using System;
 using System.Windows.Forms;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Linq;
 
 namespace ErdapfelDBWinForms
 {
@@ -28,6 +29,15 @@ namespace ErdapfelDBWinForms
                     }
                 }
             }
+
+            foreach (Control ctrl in panel1.Controls)
+            {
+                if (ctrl == groupBox1 || ctrl.GetType() != typeof(GroupBox)) continue;
+
+                GroupBox group = (GroupBox)ctrl;
+                group.Text += Constants.ARR_DOWN;
+                group.MouseClick += new MouseEventHandler(base.GroupBox_MouseClicked);
+            }
         }
 
         protected override void OnPaint (PaintEventArgs e)
@@ -46,13 +56,31 @@ namespace ErdapfelDBWinForms
         {
             if (listBox1.SelectedIndex == -1) return;
 
-            //fillEditMask(DBConnection.GetSorteForID(((Sorte)listBox1.Items[listBox1.SelectedIndex]).Id));
-            fillEditMask((Sorte)DBConnection.GetItemForID(typeof(Sorte), ((Sorte)listBox1.Items[listBox1.SelectedIndex]).Id));
+            fillEditMask(DBConnection.GetItemForID<Sorte>(((BasicModel)listBox1.Items[listBox1.SelectedIndex]).Id));
         }
 
         private void fillEditMask(Sorte i_sorte)
         {
-            this.label2.Text = Sorte.ToString(i_sorte);
+            groupBox1.Tag = i_sorte; // update modell to include id
+
+#if DEV_MODE
+            textBox2.Text = Sorte.ToString(i_sorte);
+#else
+            textBox2.Text = i_sorte.Name + "\r\n" +
+                "Attribute: " + i_sorte.Attribute + "\r\n" +
+                "Gewicht: " + i_sorte.Weight + "\r\n" +
+                "Größe: " + i_sorte.Size;
+            AddReferences(groupBox2, i_sorte.Areas.Cast<BasicModel>().ToList());
+            AddReferences(groupBox3, i_sorte.Anecdotes.Cast<BasicModel>().ToList());
+            AddReferences(groupBox4, i_sorte.Shops.Cast<BasicModel>().ToList());
+            AddReferences(groupBox5, i_sorte.Tastes.Cast<BasicModel>().ToList());
+            this.ResizeGroups();
+#endif
+        }
+
+        protected override void ResizeGroups()
+        {
+            base.ResizeGroups(panel1.Height - 10, groupBox1, new List<GroupBox> { groupBox2, groupBox3, groupBox4, groupBox5 });
         }
     }
 }

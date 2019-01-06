@@ -2,6 +2,8 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Linq;
+using System.Windows.Forms;
 
 namespace ErdapfelDBWinForms
 {
@@ -12,7 +14,6 @@ namespace ErdapfelDBWinForms
             CursorImage = "..\\..\\resources\\icon\\lupe_small.png";
 
             InitializeComponent();
-            label2.MaximumSize = new Size(groupBox1.Width - 14, groupBox1.Height - 29);
 
             List<BasicModel> list = DBConnection.GetAllModelsOfType(typeof(Anecdote));
             listBox1.Items.AddRange(list.ToArray());
@@ -29,6 +30,15 @@ namespace ErdapfelDBWinForms
                     }
                 }
             }
+
+            foreach (Control ctrl in panel1.Controls)
+            {
+                if (ctrl == groupBox1 || ctrl.GetType() != typeof(GroupBox)) continue;
+
+                GroupBox group = (GroupBox)ctrl;
+                group.Text += Constants.ARR_DOWN;
+                group.MouseClick += new MouseEventHandler(base.GroupBox_MouseClicked);
+            }
         }
 
         private void button_click(object sender, EventArgs e)
@@ -40,13 +50,28 @@ namespace ErdapfelDBWinForms
         {
             if (listBox1.SelectedIndex == -1) return;
 
-            //fillEditMask(DBConnection.GetAnecdoteForID(((Anecdote)listBox1.Items[listBox1.SelectedIndex]).Id));
-            fillEditMask((Anecdote)DBConnection.GetItemForID(typeof(Anecdote), ((Anecdote)listBox1.Items[listBox1.SelectedIndex]).Id));
+            fillEditMask(DBConnection.GetItemForID<Anecdote>(((BasicModel)listBox1.Items[listBox1.SelectedIndex]).Id));
         }
 
-        private void fillEditMask (Anecdote i_dote)
+        private void fillEditMask(Anecdote i_dote)
         {
-            this.label2.Text = Anecdote.ToString(i_dote);
+            groupBox1.Tag = i_dote; // update modell to include id
+
+#if DEV_MODE
+            textBox2.Text = Anecdote.ToString(i_shop);
+#else
+            textBox2.Text = i_dote.Title + "\r\n" +
+                "Lore: " + i_dote.Lore + "\r\n" +
+                "Autor: " + i_dote.Author + "\r\n" +
+                "Herkunft: " + i_dote.Origin;
+            AddReferences(groupBox2, i_dote.Sortes.Cast<BasicModel>().ToList());
+            this.ResizeGroups();
+#endif
+        }
+
+        protected override void ResizeGroups()
+        {
+            base.ResizeGroups(panel1.Height - 10, groupBox1, new List<GroupBox> { groupBox2 });
         }
     }
 }

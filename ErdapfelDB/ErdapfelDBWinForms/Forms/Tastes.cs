@@ -3,6 +3,7 @@ using System;
 using System.Windows.Forms;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Linq;
 
 namespace ErdapfelDBWinForms
 {
@@ -16,7 +17,27 @@ namespace ErdapfelDBWinForms
             List<BasicModel> list = DBConnection.GetAllModelsOfType(typeof(Taste));
             listBox1.Items.AddRange(list.ToArray());
 
-            listBox1.SelectedItem = i_taste;
+            //listBox1.SelectedItem = i_taste;
+            if (i_taste != null)
+            {
+                foreach (object item in listBox1.Items)
+                {
+                    if (item.ToString().Equals(i_taste.Name))
+                    {
+                        listBox1.SelectedItem = item;
+                        break;
+                    }
+                }
+            }
+
+            foreach (Control ctrl in panel1.Controls)
+            {
+                if (ctrl == groupBox1 || ctrl.GetType() != typeof(GroupBox)) continue;
+
+                GroupBox group = (GroupBox)ctrl;
+                group.Text += Constants.ARR_DOWN;
+                group.MouseClick += new MouseEventHandler(base.GroupBox_MouseClicked);
+            }
         }
 
         private void button_Click(object sender, EventArgs e)
@@ -27,13 +48,26 @@ namespace ErdapfelDBWinForms
         private void listBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (listBox1.SelectedIndex == -1) return;
-            
-            fillEditMask((Taste)DBConnection.GetItemForID(typeof(Taste), ((Taste)listBox1.Items[listBox1.SelectedIndex]).Id));
+
+            fillEditMask(DBConnection.GetItemForID<Taste>(((BasicModel)listBox1.Items[listBox1.SelectedIndex]).Id));
         }
 
         private void fillEditMask(Taste i_taste)
         {
-            this.label2.Text = Taste.ToString(i_taste);
+            groupBox1.Tag = i_taste; // update modell to include id
+
+#if DEV_MODE
+            textBox2.Text = Taste.ToString(i_area);
+#else
+            textBox2.Text = i_taste.Name + "\r\n";
+            AddReferences(groupBox2, i_taste.Sortes.Cast<BasicModel>().ToList());
+            this.ResizeGroups();
+#endif
+        }
+
+        protected override void ResizeGroups()
+        {
+            base.ResizeGroups(panel1.Height - 10, groupBox1, new List<GroupBox> { groupBox2 });
         }
     }
 }

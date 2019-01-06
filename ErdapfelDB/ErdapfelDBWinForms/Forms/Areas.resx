@@ -118,6 +118,16 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="button1.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABAAAAATCAYAAACZZ43PAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6
+        JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAACXBIWXMAAA7CAAAOwgEVKEqAAAAAGHRF
+        WHRTb2Z0d2FyZQBwYWludC5uZXQgNC4xLjVkR1hSAAAAjklEQVQ4T8WQQQ6AIAwEeQ3flBfoD7jrI8Wu
+        tmqgkIIHN5mkod054LSEEDwRicRg9rxuB4dckLJdggM+zMtCXYIFH2jFN6UED7zQChqPBAM/aIctLgkP
+        2oGFCIG2MAPB9IXzH37PSuxEGmAhzoxI7rKkR1KUJRZJtSzZCK0I8UyYkku6yhKRDJUlkDTKzh3jPEal
+        b4OrygAAAABJRU5ErkJggg==
+</value>
+  </data>
   <data name="button9.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAXcAAAEaCAYAAADqqhd6AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
@@ -47151,16 +47161,6 @@
         73xMBC/I4MXn4nPxufhcfC4+F5+Lz8Xn4nPxufhcfC4+F5+Lz8Xn4nPxufhcfC4+F5+Lz8Xn4nPxufhc
         fC4+F5+Lz8Xn4nPxufhcfC4+F5+Lz8Xn4nPxufhcfC4+F5+Lz8Xn4nPxufhcfC4+F5+Lz8Xn4nPxufhc
         fC4+F5+Lz8Xn4nPxufhcfP5NPt/xHf8XJDSZ2EyUMr4AAAAASUVORK5CYII=
-</value>
-  </data>
-  <data name="button1.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAATCAYAAACZZ43PAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6
-        JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAACXBIWXMAAA7CAAAOwgEVKEqAAAAAGHRF
-        WHRTb2Z0d2FyZQBwYWludC5uZXQgNC4xLjVkR1hSAAAAjklEQVQ4T8WQQQ6AIAwEeQ3flBfoD7jrI8Wu
-        tmqgkIIHN5mkod054LSEEDwRicRg9rxuB4dckLJdggM+zMtCXYIFH2jFN6UED7zQChqPBAM/aIctLgkP
-        2oGFCIG2MAPB9IXzH37PSuxEGmAhzoxI7rKkR1KUJRZJtSzZCK0I8UyYkku6yhKRDJUlkDTKzh3jPEal
-        b4OrygAAAABJRU5ErkJggg==
 </value>
   </data>
   <data name="$this.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">

@@ -68,9 +68,9 @@ namespace ErdapfelDBWinForms
             return list;
         }
 
-        static public T GetItemForID<T>(Type i_type, int i_id)
+        static public T GetItemForID<T>(int i_id)
         {
-            BasicModel model = GetItemForID(i_type, i_id);
+            BasicModel model = GetItemForID(typeof(T), i_id);
             return (T)Convert.ChangeType(model, typeof(T));
         }
 
