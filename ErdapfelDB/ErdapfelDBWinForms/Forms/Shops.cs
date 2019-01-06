@@ -14,6 +14,15 @@ namespace ErdapfelDBWinForms
 
             InitializeComponent();
 
+            foreach (Control ctrl in panel1.Controls)
+            {
+                if (ctrl == groupBox1 || ctrl.GetType() != typeof(GroupBox)) continue;
+
+                GroupBox group = (GroupBox)ctrl;
+                group.Text += Constants.ARR_DOWN;
+                group.MouseClick += new MouseEventHandler(base.GroupBox_MouseClicked);
+            }
+
             List<BasicModel> list = DBConnection.GetAllModelsOfType(typeof(Shop));
             listBox1.Items.AddRange(list.ToArray());
 
@@ -28,15 +37,6 @@ namespace ErdapfelDBWinForms
                         break;
                     }
                 }
-            }
-
-            foreach (Control ctrl in panel1.Controls)
-            {
-                if (ctrl == groupBox1 || ctrl.GetType() != typeof(GroupBox)) continue;
-
-                GroupBox group = (GroupBox)ctrl;
-                group.Text += Constants.ARR_DOWN;
-                group.MouseClick += new MouseEventHandler(base.GroupBox_MouseClicked);
             }
         }
 

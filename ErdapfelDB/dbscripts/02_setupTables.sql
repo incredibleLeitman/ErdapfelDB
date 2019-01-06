@@ -56,7 +56,7 @@ if object_id(N'dbo.GESCHMAECKER', N'U') IS NULL
 create table GESCHMAECKER
 (
    ID int identity primary key,
-   BEZEICHNUNG varchar(50) not null
+   BEZEICHNUNG varchar(50) unique not null
 )
 go
 

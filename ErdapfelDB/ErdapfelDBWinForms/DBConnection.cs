@@ -144,6 +144,7 @@ namespace ErdapfelDBWinForms
                     {
                         ((Sorte)model).Anecdotes = listForTypes[typeof(Anecdote)].Cast<Anecdote>().ToList();
                         ((Sorte)model).Areas = listForTypes[typeof(Area)].Cast<Area>().ToList();
+                        ((Sorte)model).Recipes = listForTypes[typeof(Recipe)].Cast<Recipe>().ToList();
                         ((Sorte)model).Shops = listForTypes[typeof(Shop)].Cast<Shop>().ToList();
                         ((Sorte)model).Tastes = listForTypes[typeof(Taste)].Cast<Taste>().ToList();
                     }

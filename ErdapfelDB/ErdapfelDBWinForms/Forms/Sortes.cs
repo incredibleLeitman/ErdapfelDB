@@ -14,6 +14,15 @@ namespace ErdapfelDBWinForms
             this.CursorImage = "..\\..\\resources\\icon\\fork_small.png";
             InitializeComponent();
 
+            foreach (Control ctrl in panel1.Controls)
+            {
+                if (ctrl == groupBox1 || ctrl.GetType() != typeof(GroupBox)) continue;
+
+                GroupBox group = (GroupBox)ctrl;
+                group.Text += Constants.ARR_DOWN;
+                group.MouseClick += new MouseEventHandler(base.GroupBox_MouseClicked);
+            }
+
             List<BasicModel> list = DBConnection.GetAllModelsOfType(typeof(Sorte));
             listBox1.Items.AddRange(list.ToArray());
 
@@ -28,15 +37,6 @@ namespace ErdapfelDBWinForms
                         break;
                     }
                 }
-            }
-
-            foreach (Control ctrl in panel1.Controls)
-            {
-                if (ctrl == groupBox1 || ctrl.GetType() != typeof(GroupBox)) continue;
-
-                GroupBox group = (GroupBox)ctrl;
-                group.Text += Constants.ARR_DOWN;
-                group.MouseClick += new MouseEventHandler(base.GroupBox_MouseClicked);
             }
         }
 
@@ -70,17 +70,18 @@ namespace ErdapfelDBWinForms
                 "Attribute: " + i_sorte.Attribute + "\r\n" +
                 "Gewicht: " + i_sorte.Weight + "\r\n" +
                 "Größe: " + i_sorte.Size;
-            AddReferences(groupBox2, i_sorte.Areas.Cast<BasicModel>().ToList());
-            AddReferences(groupBox3, i_sorte.Anecdotes.Cast<BasicModel>().ToList());
-            AddReferences(groupBox4, i_sorte.Shops.Cast<BasicModel>().ToList());
-            AddReferences(groupBox5, i_sorte.Tastes.Cast<BasicModel>().ToList());
+            AddReferences(groupBox2, i_sorte.Anecdotes.Cast<BasicModel>().ToList());
+            AddReferences(groupBox3, i_sorte.Areas.Cast<BasicModel>().ToList());
+            AddReferences(groupBox4, i_sorte.Recipes.Cast<BasicModel>().ToList());
+            AddReferences(groupBox5, i_sorte.Shops.Cast<BasicModel>().ToList());
+            AddReferences(groupBox6, i_sorte.Tastes.Cast<BasicModel>().ToList());
             this.ResizeGroups();
 #endif
         }
 
         protected override void ResizeGroups()
         {
-            base.ResizeGroups(panel1.Height - 10, groupBox1, new List<GroupBox> { groupBox2, groupBox3, groupBox4, groupBox5 });
+            base.ResizeGroups(panel1.Height - 10, groupBox1, new List<GroupBox> { groupBox2, groupBox3, groupBox4, groupBox5, groupBox6 });
         }
     }
 }

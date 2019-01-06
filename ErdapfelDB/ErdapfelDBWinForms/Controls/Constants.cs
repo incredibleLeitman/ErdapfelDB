@@ -8,7 +8,7 @@ namespace ErdapfelDBWinForms
 {
     public static class Constants
     {
-        public const string ARR_DOWN = " \U00002BC6";
-        public const string ARR_UP = " \U00002BC5";
+        public const string ARR_DOWN = "\U00002BC6";
+        public const string ARR_UP = "\U00002BC5";
     }
 }

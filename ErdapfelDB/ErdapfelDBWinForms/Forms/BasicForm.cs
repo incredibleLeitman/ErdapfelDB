@@ -191,7 +191,7 @@ namespace ErdapfelDBWinForms
         protected void SetVisibility(GroupBox i_group, bool i_isVisible)
         {
             i_group.Size = new Size(i_group.Width, i_isVisible ? 23 : (i_group.Controls.Count * 25 + 23));
-            i_group.Text = i_group.Text.Substring(0, i_group.Text.Length - 2) + (i_isVisible ? Constants.ARR_DOWN : Constants.ARR_UP);
+            i_group.Text = i_group.Text.Substring(0, i_group.Text.Length - 1) + (i_isVisible ? Constants.ARR_DOWN : Constants.ARR_UP);
         }
 
         protected virtual void ResizeGroups()

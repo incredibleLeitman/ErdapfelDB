@@ -11,6 +11,7 @@ namespace ErdapfelDBWinForms.Models
         public int Size { get; set; }
         public List<Area> Areas { get; set; }
         public List<Anecdote> Anecdotes { get; set; }
+        public List<Recipe> Recipes { get; set; }
         public List<Shop> Shops { get; set; }
         public List<Taste> Tastes { get; set; }
 
@@ -27,6 +28,7 @@ namespace ErdapfelDBWinForms.Models
 
             Areas = new List<Area>();
             Anecdotes = new List<Anecdote>();
+            Recipes = new List<Recipe>();
             Shops = new List<Shop>();
             Tastes = new List<Taste>();
         }
@@ -45,6 +47,7 @@ namespace ErdapfelDBWinForms.Models
             retVal += "Size: " + i_sorte.Size + Environment.NewLine;
             retVal += "Gebiete:\r\n" + Area.ToString(i_sorte.Areas) + Environment.NewLine;
             retVal += "Anekdoten:\r\n" + Anecdote.ToString(i_sorte.Anecdotes) + Environment.NewLine;
+            retVal += "Gerichte:\r\n" + Recipe.ToString(i_sorte.Recipes) + Environment.NewLine;
             retVal += "Geschäfte:\r\n" + Shop.ToString(i_sorte.Shops) + Environment.NewLine;
             retVal += "Geschmäcker:\r\n" + Taste.ToString(i_sorte.Tastes) + Environment.NewLine;
             return retVal;

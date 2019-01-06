@@ -17,6 +17,9 @@ namespace ErdapfelDBWinForms.Forms
             Text = Text.Replace("%type", text);
             button1.Text = button1.Text.Replace("%type", text);
 
+            button3.Text += "\U00002BC4";
+            button4.Text += "\U00002BC7";
+
             if (i_recipe != null)
             {
                 textBox1.Text = i_recipe.Name;
