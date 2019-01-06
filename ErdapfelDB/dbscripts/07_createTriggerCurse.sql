@@ -1,9 +1,11 @@
 use ErdapfelDB
+go
 
 -- deprecated
 drop trigger if exists MICRO_AGGRESSION_CHECK_VALUES
 drop trigger if exists MICRO_AGGRESSION_CHECK_SCHWIERIGKEIT 
 drop trigger if exists MICRO_AGGRESSION_CHECK_ERTRAEGLICHKEIT
+go
 
 --deallocate CURSE_CHECK_GERICHTE
 --deallocate CURSE_CHECK_SCHWIERIGKEIT

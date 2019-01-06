@@ -1,4 +1,5 @@
 use Master
+go
 
 if exists(select * from sysdatabases where name = 'ErdapfelDB')
   drop DATABASE ErdapfelDB

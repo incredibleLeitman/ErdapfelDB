@@ -1,4 +1,5 @@
 use ErdapfelDB
+go
 
 -- deprecated
 drop table if exists 

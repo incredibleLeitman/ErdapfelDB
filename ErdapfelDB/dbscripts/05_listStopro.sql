@@ -9,7 +9,7 @@ drop proc if exists STOPRO_LIST_GEBIETE
 drop proc if exists STOPRO_LIST_GERICHTE
 drop proc if exists STOPRO_LIST_GESCHAEFTE
 drop proc if exists STOPRO_LIST_GESCHMAECKER
-
+go
 
 -- GENERIC
 

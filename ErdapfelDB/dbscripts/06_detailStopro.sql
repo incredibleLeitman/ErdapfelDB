@@ -4,6 +4,7 @@ go
 -- deprecated (non-generic)
 drop proc if exists GET_ANEKDOTEN_DROPDOWNS
 drop proc if exists STOPRO_DETAIL
+go
 
 -- VIEW DROPDOWN DATA
 drop proc if exists ANT_MECH_GET_DROPDOWNS_FOR_ITEM

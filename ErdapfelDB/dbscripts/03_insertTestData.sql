@@ -1,4 +1,5 @@
 use ErdapfelDB
+go
 
 -- GEBIETE
 insert into TAB_GEBIETE (REGION, LAND, ZUGEHOERIGKEIT)
@@ -8,8 +9,10 @@ values
     ('Niederösterreich', 'Österreich', 'Lawful Evil'),
     ('Atzenbrugg', 'Österreich', 'Neutral Good'),
     ('Köln', 'Deutschland', 'Neutral Evil')
-
+go
+	
 select * from TAB_GEBIETE
+go
 
 -- SORTEN
 insert into TAB_ERDAEPFELSORTEN (NAME, KOCHEIGENSCHAFT, GEWICHT, GROESSE, FORK_HERKUNFTSORT)
@@ -17,8 +20,10 @@ values
     ('Ackersegen', 'Mehlig- bis festkochend', 7, 6, 1),
     ('Bonnotte', 'Vorwiegend festkochend', 4, 5, 2),
     ('Ditta', 'Festkochend', 5, 3, 3)
-
+go
+	
 select * from TAB_ERDAEPFELSORTEN
+go
 
 -- GESCHAEFTE
 insert into TAB_GESCHAEFTE (NAME, ERTRAEGLICHKEIT)
@@ -27,8 +32,10 @@ values
     ('Billa', 5),
     ('Hofer', 3),
     ('Lidl', 1)
-
+go
+	
 select * from TAB_GESCHAEFTE
+go
 
 -- GESCHMAECKER
 insert into TAB_GESCHMAECKER (BEZEICHNUNG)
@@ -37,7 +44,8 @@ values
     ('Würzig'),
     ('Süß'),
     ('Meeresluft')
-
+go
+	
 -- insert into GESCHMAECKER (BEZEICHNUNG)
 -- EDIT 2: LEM - removed duplicates
 -- EDIT: LEM - replaced 10000 selects with one
@@ -45,7 +53,7 @@ values
 --  *  manually split at 1000
 --  *  bulk insert
 -- (*) select 'new' union all
-insert into TAB_GESCHMAECKER
+insert into TAB_GESCHMAECKER (BEZEICHNUNG)
 select 'abbedn' union all
 select 'abbendir' union all
 select 'abbicheire' union all
@@ -4043,6 +4051,7 @@ select 'überzunichnic'
 go
 
 select * from TAB_GESCHMAECKER
+go
 
 -- ANEKTODEN
 insert into TAB_ANEKDOTEN (TITEL, LORE, AUTOR, HERKUNFT)
@@ -4065,8 +4074,10 @@ values
         'Johann Wolfgang von Kartoffel',
         'Pythonien'
     )
-
+go
+	
 select * from TAB_ANEKDOTEN
+go
 
 -- ERDAEPFELSORTEN_GESCHMAECKER
 insert into TAB_ERDAEPFELSORTEN_GESCHMAECKER (FORK_ERD, FORK_GESCHM)
@@ -4075,8 +4086,10 @@ values
     (1, 2),
     (2, 3),
     (2, 4)
-
+go
+	
 select * from TAB_ERDAEPFELSORTEN_GESCHMAECKER
+go
 
 -- ERDAEPFELSORTEN_ANEKDOTEN
 insert into TAB_ERDAEPFELSORTEN_ANEKDOTEN (FORK_ERD, FORK_ANEK)
@@ -4085,8 +4098,10 @@ values
     (2, 2),
     (1, 3),
     (2, 3)
+go
 
 select * from TAB_ERDAEPFELSORTEN_ANEKDOTEN
+go
 
 -- GERICHTE
 insert into TAB_GERICHTE (NAME, DAUER, SCHWIERIGKEIT, ANLEITUNG)
@@ -4115,8 +4130,10 @@ values
 		6,
 		'Erdäpfel mit der Schale kochen. Abschütten, schälen und noch heiß durch eine Presse drücken. Auf einer bemehlten Arbeitsfläche mit den restlichen Zutaten verkneten. Eine Rolle formen und für ungefähr 1/2 Stunde abgedeckt bei Zimmertemperatur ruhen lassen. Von der Rolle gleich große Stücke abschneiden und zu Knödeln formen. In einem großen Topf Wasser zum Kochen bringen und salzen. Die Knödeln hineingeben und für ungefähr 15-20 Minuten leicht köcheln lassen. Erdäpfelknödel servieren.'
 	)
+go
 
 select * from TAB_GERICHTE
+go
 
 -- ERDAEPFELSORTEN_GERICHTE
 insert into TAB_ERDAEPFELSORTEN_GERICHTE (FORK_ERD, FORK_GER)
@@ -4128,15 +4145,19 @@ values
 	(2, 3),
 	(3, 3),
 	(1, 4)
+go
 
 select * from TAB_ERDAEPFELSORTEN_GERICHTE
+go
 
 -- GERICHTE_ANEKDOTEN
 insert into TAB_GERICHTE_ANEKDOTEN (FORK_GER, FORK_ANEK)
 values
     (1, 1)
+go
 
 select * from TAB_GERICHTE_ANEKDOTEN
+go
 
 -- ERDAEPFELSORTEN_GESCHAEFTE
 insert into TAB_ERDAEPFELSORTEN_GESCHAEFTE (FORK_ERD, FORK_GESCH)
@@ -4147,8 +4168,10 @@ values
     (3, 1),
     (3, 2),
     (3, 3)
+go
 
 select * from TAB_ERDAEPFELSORTEN_GESCHAEFTE
+go
 
 -- ERDAEPFELSORTEN_GEBIETE
 insert into TAB_ERDAEPFELSORTEN_GEBIETE (FORK_ERD, FORK_GEB)
@@ -4159,5 +4182,7 @@ values
     (3, 3),
     (3, 4),
     (1, 5)
+go
 
 select * from TAB_ERDAEPFELSORTEN_GEBIETE
+go

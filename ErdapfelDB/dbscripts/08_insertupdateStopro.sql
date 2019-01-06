@@ -1,4 +1,5 @@
 use ErdapfelDB
+go
 
 drop function if exists FUN_SPLITSTRING 
 go
