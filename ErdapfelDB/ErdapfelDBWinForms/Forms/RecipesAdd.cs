@@ -19,11 +19,11 @@ namespace ErdapfelDBWinForms.Forms
             Text = Text.Replace("%type", text);
             button1.Text = button1.Text.Replace("%type", text);
 
-            button3.Text = "\U00002BC8";
-            button4.Text = "\U00002BC7";
+            button3.Text = Constants.ARR_RIGHT;
+            button4.Text = Constants.ARR_LEFT;
 
-            button5.Text = "\U00002BC8";
-            button6.Text = "\U00002BC7";
+            button5.Text = Constants.ARR_RIGHT;
+            button6.Text = Constants.ARR_LEFT;
 
             List<Anecdote> doteAvail = DBConnection.GetAllModelsOfType<Anecdote>();
             List<Anecdote> doteUsed = new List<Anecdote>();
@@ -58,6 +58,24 @@ namespace ErdapfelDBWinForms.Forms
                     }
                 }
 
+                foreach (Sorte sorte in i_recipe.Sortes)
+                {
+                    Sorte last = null;
+                    foreach (Sorte avail in sorteAvail)
+                    {
+                        if (sorte.Id == avail.Id)
+                        {
+                            last = avail;
+                            break;
+                        }
+                    }
+
+                    if (last != null)
+                    {
+                        sorteUsed.Add(last);
+                        sorteAvail.Remove(last);
+                    }
+                }
             }
 
             listBox1.Items.AddRange(doteAvail.ToArray());

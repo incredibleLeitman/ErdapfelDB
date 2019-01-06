@@ -9,26 +9,24 @@ namespace ErdapfelDBWinForms
 {
     public sealed class DBConnection
     {
-        //private static string DBString = System.IO.Directory.GetCurrentDirectory() + @"/mydatabase.db";
-        private static string ConnectionString = @"Server=.\SQLExpress;Database=ErdapfelDB;Integrated Security=true;Trusted_Connection=true;";
         private static Dictionary<Type, string> TableForType = new Dictionary<Type, string>
         {
-            { typeof(Anecdote), "ANEKDOTEN" },
-            { typeof(Sorte), "ERDAEPFELSORTEN" },
-            { typeof(Area), "GEBIETE" },
-            { typeof(Recipe), "GERICHTE" },
-            { typeof(Taste), "GESCHMAECKER" },
-            { typeof(Shop), "GESCHAEFTE" }
+            { typeof(Anecdote), Constants.TAB_DOTES },
+            { typeof(Sorte), Constants.TAB_SORTS },
+            { typeof(Area), Constants.TAB_AREAS },
+            { typeof(Recipe), Constants.TAB_RECIP },
+            { typeof(Taste), Constants.TAB_TASTE },
+            { typeof(Shop), Constants.TAB_STORE }
         };
 
         private static Dictionary<string, Type> TypeForTable = new Dictionary<string, Type>
         {
-            { "ANEKDOTEN", typeof(Anecdote) },
-            { "ERDAEPFELSORTEN", typeof(Sorte) },
-            { "GEBIETE", typeof(Area) },
-            { "GERICHTE", typeof(Recipe) },
-            { "GESCHMAECKER", typeof(Taste) },
-            { "GESCHAEFTE", typeof(Shop) }
+            { Constants.TAB_DOTES, typeof(Anecdote) },
+            { Constants.TAB_SORTS, typeof(Sorte) },
+            { Constants.TAB_AREAS, typeof(Area) },
+            { Constants.TAB_RECIP, typeof(Recipe) },
+            { Constants.TAB_TASTE, typeof(Taste) },
+            { Constants.TAB_STORE, typeof(Shop) }
         };
 
         private static readonly Lazy<DBConnection> lazy = new Lazy<DBConnection>(() => new DBConnection());
@@ -51,11 +49,11 @@ namespace ErdapfelDBWinForms
         static public List<BasicModel> GetAllModelsOfType(Type i_type)
         {
             List<BasicModel> list = new List<BasicModel>();
-            using (SqlConnection conn = new SqlConnection(ConnectionString))
+            using (SqlConnection conn = new SqlConnection(Constants.ConnectionString))
             using (SqlCommand cmd = conn.CreateCommand())
             {
                 cmd.CommandType = CommandType.StoredProcedure;
-                cmd.CommandText = "ANT_MECH_LIST_TABLE_ENTRIES";
+                cmd.CommandText = Constants.SP_LIST;
                 if (TableForType.ContainsKey(i_type) == false)
                 {
                     throw new NotImplementedException("TODO: implement generic GetAllModelsOfType for type: " + i_type);
@@ -83,10 +81,10 @@ namespace ErdapfelDBWinForms
         static public BasicModel GetItemForID (Type i_type, int i_id)
         {
             BasicModel model = null;
-            using (SqlConnection conn = new SqlConnection(ConnectionString))
+            using (SqlConnection conn = new SqlConnection(Constants.ConnectionString))
             using (SqlCommand cmd = conn.CreateCommand())
             {
-                cmd.CommandText = "ANT_MECH_GET_ALL_INFO_FOR_ITEM";
+                cmd.CommandText = Constants.SP_DETAIL;
                 cmd.CommandType = CommandType.StoredProcedure;
                 //cmd.Parameters.AddRange({ }); // TODO: google !
                 if (TableForType.ContainsKey(i_type) == false)
@@ -165,11 +163,11 @@ namespace ErdapfelDBWinForms
 
         static public void InsertRecipe(Recipe i_recipe)
         {
-            using (SqlConnection conn = new SqlConnection(ConnectionString))
+            using (SqlConnection conn = new SqlConnection(Constants.ConnectionString))
             using (SqlCommand cmd = conn.CreateCommand())
             {
                 cmd.CommandType = CommandType.StoredProcedure;
-                cmd.CommandText = "ANT_MECH_INSERT_GERICHTE";
+                cmd.CommandText = Constants.SP_INSERT_RECIPE;
                 cmd.Parameters.AddWithValue("NAME", i_recipe.Name);
                 cmd.Parameters.AddWithValue("DAUER", i_recipe.Duration);
                 cmd.Parameters.AddWithValue("SCHWIERIGKEIT", i_recipe.Difficulty);
@@ -201,11 +199,11 @@ namespace ErdapfelDBWinForms
 
         static public void UpdateRecipe(Recipe i_recipe)
         {
-            using (SqlConnection conn = new SqlConnection(ConnectionString))
+            using (SqlConnection conn = new SqlConnection(Constants.ConnectionString))
             using (SqlCommand cmd = conn.CreateCommand())
             {
                 cmd.CommandType = CommandType.StoredProcedure;
-                cmd.CommandText = "ANT_MECH_UPDATE_GERICHTE";
+                cmd.CommandText = Constants.SP_UPDATE_RECIPE;
                 cmd.Parameters.AddWithValue("ID", i_recipe.Id);
                 cmd.Parameters.AddWithValue("NAME", i_recipe.Name);
                 cmd.Parameters.AddWithValue("DAUER", i_recipe.Duration);

@@ -40,7 +40,7 @@ begin
 	begin try
 		insert into TAB_GERICHTE (NAME, DAUER, SCHWIERIGKEIT, ANLEITUNG) values (@NAME, @DAUER, @SCHWIERIGKEIT, @ANLEITUNG)
 		declare @ID int = SCOPE_IDENTITY();
-		print(@ID)
+		--print(@ID)
 
 		declare @TABLE_ANEK table (ID int identity , ITEM nvarchar(124))
 		insert into @TABLE_ANEK
@@ -53,7 +53,7 @@ begin
 			if ((select count (*) from @TABLE_ANEK where ID = @LOOP) = 1)
 			begin
 				set @VALUE = (select top 1 ITEM from @TABLE_ANEK where ID = @LOOP)
-				print(@VALUE)
+				--print(@VALUE)
 				insert into TAB_GERICHTE_ANEKDOTEN (FORK_GER, FORK_ANEK) values (@ID, @VALUE) 
 				set @LOOP = @LOOP + 1
 			end
@@ -70,7 +70,7 @@ begin
 			if ((select count (*) from @TABLE_ERD where ID = @LOOP_ERD) = 1)
 			begin
 				set @VALUE_ERD = (select top 1 ITEM from @TABLE_ERD where ID = @LOOP_ERD)
-				print(@VALUE_ERD)
+				--print(@VALUE_ERD)
 				insert into TAB_ERDAEPFELSORTEN_GERICHTE (FORK_ERD, FORK_GER) values (@VALUE_ERD, @ID) 
 				set @LOOP_ERD = @LOOP_ERD + 1
 			end
@@ -126,11 +126,11 @@ end
 go
 
 --test data, it will be in gui checked if ids are correct (in real project error handling needed)
-declare @STRING_ANEK nvarchar(max)='1,2,3'
-declare @STRING_ERD nvarchar(max)='1,2'
+--declare @STRING_ANEK nvarchar(max)='1,2,3'
+--declare @STRING_ERD nvarchar(max)='1,2'
 
 --exec ANT_MECH_UPDATE_GERICHTE 60, 'erdnew', 1, 15, 'textnew'
-exec ANT_MECH_INSERT_GERICHTE 'erd', 10, 5, 'text', @STRING_ANEK, @STRING_ERD
+--exec ANT_MECH_INSERT_GERICHTE 'erd', 10, 5, 'text', @STRING_ANEK, @STRING_ERD
 
 drop proc if exists ANT_MECH_INSERT_GESCHAEFTE
 go
@@ -143,7 +143,7 @@ begin
 	begin try
 		insert into TAB_GESCHAEFTE (NAME, ERTRAEGLICHKEIT) values (@NAME, @ERTRAEGLICHKEIT)
 		declare @ID int = SCOPE_IDENTITY();
-		print(@ID)
+		--print(@ID)
 
 		declare @TABLE_ERD table (ID int identity , ITEM nvarchar(124))
 		insert into @TABLE_ERD
@@ -156,7 +156,7 @@ begin
 			if ((select count (*) from @TABLE_ERD where ID = @LOOP_ERD) = 1)
 			begin
 				set @VALUE_ERD = (select top 1 ITEM from @TABLE_ERD where ID = @LOOP_ERD)
-				print(@VALUE_ERD)
+				--print(@VALUE_ERD)
 				insert into TAB_ERDAEPFELSORTEN_GESCHAEFTE (FORK_ERD, FORK_GESCH) values (@VALUE_ERD, @ID) 
 				set @LOOP_ERD = @LOOP_ERD + 1
 			end
@@ -212,7 +212,7 @@ end
 go
 
 --test data, it will be in gui checked if ids are correct (in real project error handling needed)
-declare @STRING_ERD nvarchar(max)='1,2'
+--declare @STRING_ERD nvarchar(max)='1,2'
 
 --exec ANT_MECH_UPDATE_GESCHAEFTE 10, 'ew', 100
-exec ANT_MECH_INSERT_GESCHAEFTE 'ew', 5, @STRING_ERD
+--exec ANT_MECH_INSERT_GESCHAEFTE 'ew', 5, @STRING_ERD
