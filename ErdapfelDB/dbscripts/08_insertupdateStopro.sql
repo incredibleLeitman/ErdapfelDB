@@ -1,15 +1,80 @@
 use ErdapfelDB
 
+drop function if exists FUN_SPLITSTRING 
+go
+
+--source of the function: https://dba.stackexchange.com/questions/162391/parse-a-string-to-find-data-between-delimiters-multiple-occurrences
+create function FUN_SPLITSTRING 
+( 
+    @STRING nvarchar(MAX), 
+    @DELIMITER char(1) 
+)
+returns @OUTPUT table(SPLITDATA nvarchar(MAX) 
+) 
+begin 
+    declare @START int, @END int 
+    select @START = 1, @END = CHARINDEX(@DELIMITER, @STRING) 
+    while @START < LEN(@STRING) + 1 begin 
+        if @END = 0  
+            set @END = LEN(@STRING) + 1
+
+        insert into @OUTPUT (SPLITDATA)  
+        values(SUBSTRING(@STRING, @START, @END - @START)) 
+        set @START = @END + 1 
+        set @END = CHARINDEX(@DELIMITER, @STRING, @START)
+
+    end 
+    return 
+end
+go
+
+
 drop proc if exists ANT_MECH_INSERT_GERICHTE
 go
 
-create proc ANT_MECH_INSERT_GERICHTE (@NAME varchar(50), @DAUER int, @SCHWIERIGKEIT int, @ANLEITUNG text)
+create proc ANT_MECH_INSERT_GERICHTE (@NAME varchar(50), @DAUER int, @SCHWIERIGKEIT int, @ANLEITUNG text, @STRING_ANEK nvarchar(max), @STRING_ERD nvarchar(max))
 as
 begin
     begin transaction 
 	set transaction isolation level read committed /* prevent dirty reads, don't care about non repeatable */
 	begin try
 		insert into GERICHTE (NAME, DAUER, SCHWIERIGKEIT, ANLEITUNG) values (@NAME, @DAUER, @SCHWIERIGKEIT, @ANLEITUNG)
+		declare @ID int = SCOPE_IDENTITY();
+		print(@ID)
+
+		declare @TABLE_ANEK table (ID int identity , ITEM nvarchar(124))
+		insert into @TABLE_ANEK
+		select SUBSTRING(SPLITDATA,CHARINDEX(',',SPLITDATA)+1,LEN(SPLITDATA)) from FUN_SPLITSTRING (@STRING_ANEK,',')
+
+		declare @VALUE int
+		declare @LOOP int = 1
+		while @LOOP <= (select count (*) from STRING_SPLIT(@STRING_ANEK, ',') where RTRIM(value) <> '') 
+		begin
+			if ((select count (*) from @TABLE_ANEK where ID = @LOOP) = 1)
+			begin
+				set @VALUE = (select top 1 ITEM from @TABLE_ANEK where ID = @LOOP)
+				print(@VALUE)
+				insert into GERICHTE_ANEKDOTEN (ID_GER, ID_ANEK) values (@ID, @VALUE) 
+				set @LOOP = @LOOP + 1
+			end
+		end
+
+		declare @TABLE_ERD table (ID int identity , ITEM nvarchar(124))
+		insert into @TABLE_ERD
+		select SUBSTRING(SPLITDATA,CHARINDEX(',',SPLITDATA)+1,LEN(SPLITDATA)) from FUN_SPLITSTRING (@STRING_ERD,',')
+
+		declare @VALUE_ERD int
+		declare @LOOP_ERD int = 1
+		while @LOOP_ERD <= (select count (*) from STRING_SPLIT(@STRING_ERD, ',') where RTRIM(value) <> '') 
+		begin
+			if ((select count (*) from @TABLE_ERD where ID = @LOOP_ERD) = 1)
+			begin
+				set @VALUE_ERD = (select top 1 ITEM from @TABLE_ERD where ID = @LOOP_ERD)
+				print(@VALUE_ERD)
+				insert into ERDAEPFELSORTEN_GERICHTE (ID_ERD, ID_GER) values (@VALUE_ERD, @ID) 
+				set @LOOP_ERD = @LOOP_ERD + 1
+			end
+		end
 		commit transaction
 	end try
 	begin catch
@@ -60,19 +125,42 @@ begin
 end
 go
 
-exec ANT_MECH_UPDATE_GERICHTE 60, 'erdnew', 1, 15, 'textnew'
-exec ANT_MECH_INSERT_GERICHTE 'erd', 10, 50, 'text'
+--test data, it will be in gui checked if ids are correct (in real project error handling needed)
+declare @STRING_ANEK nvarchar(max)='1,2,3'
+declare @STRING_ERD nvarchar(max)='1,2'
+
+--exec ANT_MECH_UPDATE_GERICHTE 60, 'erdnew', 1, 15, 'textnew'
+exec ANT_MECH_INSERT_GERICHTE 'erd', 10, 5, 'text', @STRING_ANEK, @STRING_ERD
 
 drop proc if exists ANT_MECH_INSERT_GESCHAEFTE
 go
 
-create proc ANT_MECH_INSERT_GESCHAEFTE (@NAME varchar(50), @ERTRAEGLICHKEIT int)
+create proc ANT_MECH_INSERT_GESCHAEFTE (@NAME varchar(50), @ERTRAEGLICHKEIT int, @STRING_ERD nvarchar(max))
 as
 begin
     begin transaction 
 	set transaction isolation level read committed /* prevent dirty reads, don't care about non repeatable */
 	begin try
 		insert into GESCHAEFTE (NAME, ERTRAEGLICHKEIT) values (@NAME, @ERTRAEGLICHKEIT)
+		declare @ID int = SCOPE_IDENTITY();
+		print(@ID)
+
+		declare @TABLE_ERD table (ID int identity , ITEM nvarchar(124))
+		insert into @TABLE_ERD
+		select SUBSTRING(SPLITDATA,CHARINDEX(',',SPLITDATA)+1,LEN(SPLITDATA)) from FUN_SPLITSTRING (@STRING_ERD,',')
+
+		declare @VALUE_ERD int
+		declare @LOOP_ERD int = 1
+		while @LOOP_ERD <= (select count (*) from STRING_SPLIT(@STRING_ERD, ',') where RTRIM(value) <> '') 
+		begin
+			if ((select count (*) from @TABLE_ERD where ID = @LOOP_ERD) = 1)
+			begin
+				set @VALUE_ERD = (select top 1 ITEM from @TABLE_ERD where ID = @LOOP_ERD)
+				print(@VALUE_ERD)
+				insert into ERDAEPFELSORTEN_GESCHAEFTE (ID_ERD, ID_GESCH) values (@VALUE_ERD, @ID) 
+				set @LOOP_ERD = @LOOP_ERD + 1
+			end
+		end
 		commit transaction
 	end try
 	begin catch
@@ -123,5 +211,8 @@ begin
 end
 go
 
-exec ANT_MECH_UPDATE_GESCHAEFTE 10, 'ew', 100
-exec ANT_MECH_INSERT_GESCHAEFTE 'ew', 50
+--test data, it will be in gui checked if ids are correct (in real project error handling needed)
+declare @STRING_ERD nvarchar(max)='1,2'
+
+--exec ANT_MECH_UPDATE_GESCHAEFTE 10, 'ew', 100
+exec ANT_MECH_INSERT_GESCHAEFTE 'ew', 5, @STRING_ERD
