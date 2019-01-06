@@ -1,28 +1,32 @@
 use ErdapfelDB
 
+-- deprecated
+drop trigger if exists MICRO_AGGRESSION_CHECK_VALUES
+drop trigger if exists MICRO_AGGRESSION_CHECK_SCHWIERIGKEIT 
+drop trigger if exists MICRO_AGGRESSION_CHECK_ERTRAEGLICHKEIT
+
 --deallocate CURSE_CHECK_GERICHTE
 --deallocate CURSE_CHECK_SCHWIERIGKEIT
 --deallocate CURSE_CHECK_ERTRAEGLICHKEIT
 
-drop trigger if exists MICRO_AGGRESSION_CHECK_VALUES
-drop trigger if exists MICRO_AGGRESSION_CHECK_SCHWIERIGKEIT
+drop trigger if exists MIRAGE_CHECK_SCHWIERIGKEIT
 go
 
-create trigger MICRO_AGGRESSION_CHECK_SCHWIERIGKEIT
-	on dbo.GERICHTE 
+create trigger MIRAGE_CHECK_SCHWIERIGKEIT
+	on dbo.TAB_GERICHTE 
 	after insert, update
 	as
 	begin
 		--print('in trigger')
-		declare CURSE_CHECK_SCHWIERIGKEIT cursor
+		declare CURSE_OF_CHECK_SCHWIERIGKEIT cursor
 			forward_only read_only 
 		for
 			select ID, SCHWIERIGKEIT
-			from GERICHTE
+			from TAB_GERICHTE
 		declare @ID int
 		declare @SCHWIERIGKEIT int
-		open CURSE_CHECK_SCHWIERIGKEIT
-		fetch next from CURSE_CHECK_SCHWIERIGKEIT
+		open CURSE_OF_CHECK_SCHWIERIGKEIT
+		fetch next from CURSE_OF_CHECK_SCHWIERIGKEIT
 		into @ID, @SCHWIERIGKEIT
 
 		while @@fetch_status = 0
@@ -33,33 +37,33 @@ create trigger MICRO_AGGRESSION_CHECK_SCHWIERIGKEIT
 					'. Level of difficulty must be between 1 and 9.';
 				throw 51000, @msg, 1;
 				end
-			fetch next from CURSE_CHECK_SCHWIERIGKEIT
+			fetch next from CURSE_OF_CHECK_SCHWIERIGKEIT
 			into @ID, @SCHWIERIGKEIT
 		end
 		--print('closing cursor')
-		close CURSE_CHECK_SCHWIERIGKEIT
-		deallocate CURSE_CHECK_SCHWIERIGKEIT
+		close CURSE_OF_CHECK_SCHWIERIGKEIT
+		deallocate CURSE_OF_CHECK_SCHWIERIGKEIT
 	end
 go
 
-drop trigger if exists MICRO_AGGRESSION_CHECK_ERTRAEGLICHKEIT
+drop trigger if exists MIRAGE_CHECK_ERTRAEGLICHKEIT
 go
 
-create trigger MICRO_AGGRESSION_CHECK_ERTRAEGLICHKEIT
-	on dbo.GESCHAEFTE 
+create trigger MIRAGE_CHECK_ERTRAEGLICHKEIT
+	on dbo.TAB_GESCHAEFTE 
 	after insert, update
 	as
 	begin
 		--print('in trigger')
-		declare CURSE_CHECK_ERTRAEGLICHKEIT cursor
+		declare CURSE_OF_CHECK_ERTRAEGLICHKEIT cursor
 			forward_only read_only 
 		for
 			select ID, ERTRAEGLICHKEIT
-			from GESCHAEFTE
+			from TAB_GESCHAEFTE
 		declare @ID int
 		declare @ERTRAEGLICHKEIT int
-		open CURSE_CHECK_ERTRAEGLICHKEIT
-		fetch next from CURSE_CHECK_ERTRAEGLICHKEIT
+		open CURSE_OF_CHECK_ERTRAEGLICHKEIT
+		fetch next from CURSE_OF_CHECK_ERTRAEGLICHKEIT
 		into @ID, @ERTRAEGLICHKEIT
 
 		while @@fetch_status = 0
@@ -70,11 +74,11 @@ create trigger MICRO_AGGRESSION_CHECK_ERTRAEGLICHKEIT
 					'. Level of difficulty must be between 1 and 9.';
 				throw 51000, @msg, 1;
 				end
-			fetch next from CURSE_CHECK_ERTRAEGLICHKEIT
+			fetch next from CURSE_OF_CHECK_ERTRAEGLICHKEIT
 			into @ID, @ERTRAEGLICHKEIT
 		end
 		--print('closing cursor')
-		close CURSE_CHECK_ERTRAEGLICHKEIT
-		deallocate CURSE_CHECK_ERTRAEGLICHKEIT
+		close CURSE_OF_CHECK_ERTRAEGLICHKEIT
+		deallocate CURSE_OF_CHECK_ERTRAEGLICHKEIT
 	end
 go

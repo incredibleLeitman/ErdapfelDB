@@ -1,18 +1,18 @@
-USE Master
+use Master
 
-IF EXISTS(SELECT * FROM sysdatabases WHERE name = 'ErdapfelDB')
-  DROP DATABASE ErdapfelDB
-GO
+if exists(select * from sysdatabases where name = 'ErdapfelDB')
+  drop DATABASE ErdapfelDB
+go
 
-CREATE DATABASE ErdapfelDB
+create DATABASE ErdapfelDB
 
-ON PRIMARY (
+on primary (
   Name = 'Erdapfel_DATA',
   Filename='/var/opt/mssql/data/Erdapfel_DATA.mdf',
   Size = 10MB,
   Filegrowth = 10%
 )
-LOG ON (
+log on (
   Name = 'Erdapfel_Log',
   Filename='/var/opt/mssql/data/Erdapfel_LOG.ldf',
   Size = 10MB,

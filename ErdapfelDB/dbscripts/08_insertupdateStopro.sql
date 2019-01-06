@@ -38,7 +38,7 @@ begin
     begin transaction 
 	set transaction isolation level read committed /* prevent dirty reads, don't care about non repeatable */
 	begin try
-		insert into GERICHTE (NAME, DAUER, SCHWIERIGKEIT, ANLEITUNG) values (@NAME, @DAUER, @SCHWIERIGKEIT, @ANLEITUNG)
+		insert into TAB_GERICHTE (NAME, DAUER, SCHWIERIGKEIT, ANLEITUNG) values (@NAME, @DAUER, @SCHWIERIGKEIT, @ANLEITUNG)
 		declare @ID int = SCOPE_IDENTITY();
 		print(@ID)
 
@@ -54,7 +54,7 @@ begin
 			begin
 				set @VALUE = (select top 1 ITEM from @TABLE_ANEK where ID = @LOOP)
 				print(@VALUE)
-				insert into GERICHTE_ANEKDOTEN (ID_GER, ID_ANEK) values (@ID, @VALUE) 
+				insert into TAB_GERICHTE_ANEKDOTEN (FORK_GER, FORK_ANEK) values (@ID, @VALUE) 
 				set @LOOP = @LOOP + 1
 			end
 		end
@@ -71,7 +71,7 @@ begin
 			begin
 				set @VALUE_ERD = (select top 1 ITEM from @TABLE_ERD where ID = @LOOP_ERD)
 				print(@VALUE_ERD)
-				insert into ERDAEPFELSORTEN_GERICHTE (ID_ERD, ID_GER) values (@VALUE_ERD, @ID) 
+				insert into TAB_ERDAEPFELSORTEN_GERICHTE (FORK_ERD, FORK_GER) values (@VALUE_ERD, @ID) 
 				set @LOOP_ERD = @LOOP_ERD + 1
 			end
 		end
@@ -98,7 +98,7 @@ begin
     begin transaction 
 	set transaction isolation level read committed /* prevent dirty reads, don't care about non repeatable */
 	begin try
-		if (select count(ID) from GERICHTE where ID = @ID) = 0
+		if (select count(ID) from TAB_GERICHTE where ID = @ID) = 0
 		begin
 			declare @msg varchar(255) = 'Given ID (' + cast(@ID as varchar(10)) + ') does not exist, try again.';
 			throw 51000, @msg, 1
@@ -106,7 +106,7 @@ begin
 		else
 		begin
 			--print('update')
-			update GERICHTE
+			update TAB_GERICHTE
 			set NAME = @NAME, DAUER = @DAUER, SCHWIERIGKEIT = @SCHWIERIGKEIT, ANLEITUNG = @ANLEITUNG
 			where ID = @ID
 			--print('commit trans')
@@ -141,7 +141,7 @@ begin
     begin transaction 
 	set transaction isolation level read committed /* prevent dirty reads, don't care about non repeatable */
 	begin try
-		insert into GESCHAEFTE (NAME, ERTRAEGLICHKEIT) values (@NAME, @ERTRAEGLICHKEIT)
+		insert into TAB_GESCHAEFTE (NAME, ERTRAEGLICHKEIT) values (@NAME, @ERTRAEGLICHKEIT)
 		declare @ID int = SCOPE_IDENTITY();
 		print(@ID)
 
@@ -157,7 +157,7 @@ begin
 			begin
 				set @VALUE_ERD = (select top 1 ITEM from @TABLE_ERD where ID = @LOOP_ERD)
 				print(@VALUE_ERD)
-				insert into ERDAEPFELSORTEN_GESCHAEFTE (ID_ERD, ID_GESCH) values (@VALUE_ERD, @ID) 
+				insert into TAB_ERDAEPFELSORTEN_GESCHAEFTE (FORK_ERD, FORK_GESCH) values (@VALUE_ERD, @ID) 
 				set @LOOP_ERD = @LOOP_ERD + 1
 			end
 		end
@@ -184,7 +184,7 @@ begin
     begin transaction 
 	set transaction isolation level read committed /* prevent dirty reads, don't care about non repeatable */
 	begin try
-		if (select count(ID) from GESCHAEFTE where ID = @ID) = 0
+		if (select count(ID) from TAB_GESCHAEFTE where ID = @ID) = 0
 		begin
 			declare @msg varchar(255) = 'Given ID (' + cast(@ID as varchar(10)) + ') does not exist, try again.';
 			throw 51000, @msg, 1
@@ -192,7 +192,7 @@ begin
 		else
 		begin
 			--print('update')
-			update GESCHAEFTE
+			update TAB_GESCHAEFTE
 			set NAME = @NAME, ERTRAEGLICHKEIT = @ERTRAEGLICHKEIT
 			where ID = @ID
 			--print('commit trans')

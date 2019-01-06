@@ -1,8 +1,8 @@
 use ErdapfelDB
 
-drop table if exists REZEPTE
-
+-- deprecated
 drop table if exists 
+	REZEPTE,
 	ERDAEPFELSORTEN_GERICHTE, 
 	ERDAEPFELSORTEN_GESCHMAECKER,
 	ERDAEPFELSORTEN_GEBIETE, 
@@ -11,14 +11,21 @@ drop table if exists
 	GERICHTE_ANEKDOTEN,	GERICHTE, ERDAEPFELSORTEN,
 	GESCHMAECKER, GEBIETE, GESCHAEFTE, ANEKDOTEN
 go
-
+	
+-- deprecated	
 drop trigger if exists MICRO_AGGRESSION_CHECK_VALUES
 drop trigger if exists MICRO_AGGRESSION_CHECK_SCHWIERIGKEIT
 drop trigger if exists MICRO_AGGRESSION_CHECK_ERTRAEGLICHKEIT
 go
 
-if object_id(N'dbo.GERICHTE', N'U') IS NULL
-create table GERICHTE
+-- drop triggers
+drop trigger if exists MIRAGE_CHECK_SCHWIERIGKEIT
+drop trigger if exists MIRAGE_CHECK_ERTRAEGLICHKEIT
+go
+
+drop table if exists TAB_GERICHTE
+if object_id(N'dbo.TAB_GERICHTE', N'U') is null
+create table TAB_GERICHTE
 (
    ID int identity primary key,
    NAME varchar(50) not null,
@@ -30,8 +37,9 @@ create table GERICHTE
 )
 go	
 
-if object_id(N'dbo.GEBIETE', N'U') IS NULL
-create table GEBIETE
+drop table if exists TAB_GEBIETE
+if object_id(N'dbo.TAB_GEBIETE', N'U') is null
+create table TAB_GEBIETE
 (
 	ID int identity primary key,
 	REGION varchar(50) not null,
@@ -40,28 +48,31 @@ create table GEBIETE
 )
 go
 
-if object_id(N'dbo.ERDAEPFELSORTEN', N'U') IS NULL
-create table ERDAEPFELSORTEN
+drop table if exists TAB_ERDAEPFELSORTEN
+if object_id(N'dbo.TAB_ERDAEPFELSORTEN', N'U') is null
+create table TAB_ERDAEPFELSORTEN
 (
 	ID int identity primary key,
 	NAME varchar(50) not null,
 	KOCHEIGENSCHAFT varchar(50) not null,
 	GEWICHT int not null,
 	GROESSE int not null,
-	HERKUNFTSORT int not null foreign key references GEBIETE(ID)
+	FORK_HERKUNFTSORT int not null foreign key references GEBIETE(ID)
 )
 go
 
-if object_id(N'dbo.GESCHMAECKER', N'U') IS NULL
-create table GESCHMAECKER
+drop table if exists TAB_GESCHMAECKER
+if object_id(N'dbo.TAB_GESCHMAECKER', N'U') is null
+create table TAB_GESCHMAECKER
 (
    ID int identity primary key,
    BEZEICHNUNG varchar(50) unique not null
 )
 go
 
-if object_id(N'dbo.GESCHAEFTE', N'U') IS NULL
-create table GESCHAEFTE
+drop table if exists TAB_GESCHAEFTE
+if object_id(N'dbo.TAB_GESCHAEFTE', N'U') is null
+create table TAB_GESCHAEFTE
 (
    ID int identity primary key,
    NAME varchar(50) not null,
@@ -69,8 +80,9 @@ create table GESCHAEFTE
 )
 go
 
-if object_id(N'dbo.ANEKDOTEN', N'U') IS NULL
-create table ANEKDOTEN
+drop table if exists TAB_ANEKDOTEN
+if object_id(N'dbo.TAB_ANEKDOTEN', N'U') is null
+create table TAB_ANEKDOTEN
 (
    ID int identity primary key,
    TITEL varchar(100) not null,
@@ -81,51 +93,57 @@ create table ANEKDOTEN
 )
 go
 
-if object_id(N'dbo.ERDAEPFELSORTEN_GERICHTE', N'U') IS NULL
-create table ERDAEPFELSORTEN_GERICHTE
+drop table if exists TAB_ERDAEPFELSORTEN_GERICHTE
+if object_id(N'dbo.TAB_ERDAEPFELSORTEN_GERICHTE', N'U') is null
+create table TAB_ERDAEPFELSORTEN_GERICHTE
 (
-	ID_ERD int not null foreign key references ERDAEPFELSORTEN(ID),
-	ID_GER int not null foreign key references GERICHTE(ID)
+	FORK_ERD int not null foreign key references ERDAEPFELSORTEN(ID),
+	FORK_GER int not null foreign key references GERICHTE(ID)
 )
 go
 
-if object_id(N'dbo.ERDAEPFELSORTEN_GESCHMAECKER', N'U') IS NULL
-create table ERDAEPFELSORTEN_GESCHMAECKER
+drop table if exists TAB_ERDAEPFELSORTEN_GESCHMAECKER
+if object_id(N'dbo.TAB_ERDAEPFELSORTEN_GESCHMAECKER', N'U') is null
+create table TAB_ERDAEPFELSORTEN_GESCHMAECKER
 (
-	ID_ERD int not null foreign key references ERDAEPFELSORTEN(ID),
-	ID_GESCHM int not null foreign key references GESCHMAECKER(ID)
+	FORK_ERD int not null foreign key references ERDAEPFELSORTEN(ID),
+	FORK_GESCHM int not null foreign key references GESCHMAECKER(ID)
 )
 go
 
 --ANBAUGEBIETE
-if object_id(N'dbo.ERDAEPFELSORTEN_GEBIETE', N'U') IS NULL
-create table ERDAEPFELSORTEN_GEBIETE
+drop table if exists TAB_ERDAEPFELSORTEN_GEBIETE
+if object_id(N'dbo.TAB_ERDAEPFELSORTEN_GEBIETE', N'U') is null
+create table TAB_ERDAEPFELSORTEN_GEBIETE
 (
-	ID_ERD int not null foreign key references ERDAEPFELSORTEN(ID),
-	ID_GEB int not null foreign key references GEBIETE(ID)
+	FORK_ERD int not null foreign key references ERDAEPFELSORTEN(ID),
+	FORK_GEB int not null foreign key references GEBIETE(ID)
 )
 go
 
-if object_id(N'dbo.ERDAEPFELSORTEN_GESCHAEFTE', N'U') IS NULL
-create table ERDAEPFELSORTEN_GESCHAEFTE
+drop table if exists TAB_ERDAEPFELSORTEN_GESCHAEFTE
+if object_id(N'dbo.TAB_ERDAEPFELSORTEN_GESCHAEFTE', N'U') is null
+create table TAB_ERDAEPFELSORTEN_GESCHAEFTE
 (
-	ID_ERD int not null foreign key references ERDAEPFELSORTEN(ID),
-	ID_GESCH int not null foreign key references GESCHAEFTE(ID)
+	FORK_ERD int not null foreign key references ERDAEPFELSORTEN(ID),
+	FORK_GESCH int not null foreign key references GESCHAEFTE(ID)
 )
 go
 
-if object_id(N'dbo.ERDAEPFELSORTEN_ANEKDOTEN', N'U') IS NULL
-create table ERDAEPFELSORTEN_ANEKDOTEN
+drop table if exists TAB_ERDAEPFELSORTEN_ANEKDOTEN
+if object_id(N'dbo.TAB_ERDAEPFELSORTEN_ANEKDOTEN', N'U') is null
+create table TAB_ERDAEPFELSORTEN_ANEKDOTEN
 (
-	ID_ERD int not null foreign key references ERDAEPFELSORTEN(ID),
-	ID_ANEK int not null foreign key references ANEKDOTEN(ID)
+	FORK_ERD int not null foreign key references ERDAEPFELSORTEN(ID),
+	FORK_ANEK int not null foreign key references ANEKDOTEN(ID)
 )
 go
 
-if object_id(N'dbo.GERICHTE_ANEKDOTEN', N'U') IS NULL
-create table GERICHTE_ANEKDOTEN
+drop table if exists TAB_GERICHTE_ANEKDOTEN
+if object_id(N'dbo.TAB_GERICHTE_ANEKDOTEN', N'U') is null
+create table TAB_GERICHTE_ANEKDOTEN
 (
-	ID_GER int not null foreign key references GERICHTE(ID),
-	ID_ANEK int not null foreign key references ANEKDOTEN(ID)
+	FORK_GER int not null foreign key references GERICHTE(ID),
+	FORK_ANEK int not null foreign key references ANEKDOTEN(ID)
 )
 go

@@ -1,7 +1,7 @@
 use ErdapfelDB
 
 -- GEBIETE
-insert into GEBIETE (REGION, LAND, ZUGEHOERIGKEIT)
+insert into TAB_GEBIETE (REGION, LAND, ZUGEHOERIGKEIT)
 values
     ('Groß-Bieberau', 'Deutschland', 'Lawful Neutral'),
     ('Noirmoutier', 'Frankreich', 'Neutral Good'),
@@ -9,29 +9,29 @@ values
     ('Atzenbrugg', 'Österreich', 'Neutral Good'),
     ('Köln', 'Deutschland', 'Neutral Evil')
 
-select * from GEBIETE
+select * from TAB_GEBIETE
 
 -- SORTEN
-insert into ERDAEPFELSORTEN (NAME, KOCHEIGENSCHAFT, GEWICHT, GROESSE, HERKUNFTSORT)
+insert into TAB_ERDAEPFELSORTEN (NAME, KOCHEIGENSCHAFT, GEWICHT, GROESSE, FORK_HERKUNFTSORT)
 values
     ('Ackersegen', 'Mehlig- bis festkochend', 7, 6, 1),
     ('Bonnotte', 'Vorwiegend festkochend', 4, 5, 2),
     ('Ditta', 'Festkochend', 5, 3, 3)
 
-select * from ERDAEPFELSORTEN
+select * from TAB_ERDAEPFELSORTEN
 
 -- GESCHAEFTE
-insert into GESCHAEFTE (NAME, ERTRAEGLICHKEIT)
+insert into TAB_GESCHAEFTE (NAME, ERTRAEGLICHKEIT)
 values
     ('Merkur', 7),
     ('Billa', 5),
     ('Hofer', 3),
     ('Lidl', 1)
 
-select * from GESCHAEFTE
+select * from TAB_GESCHAEFTE
 
 -- GESCHMAECKER
-insert into GESCHMAECKER (BEZEICHNUNG)
+insert into TAB_GESCHMAECKER (BEZEICHNUNG)
 values
     ('Bluttrig'),
     ('Würzig'),
@@ -45,7 +45,7 @@ values
 --  *  manually split at 1000
 --  *  bulk insert
 -- (*) select 'new' union all
-insert into GESCHMAECKER
+insert into TAB_GESCHMAECKER
 select 'abbedn' union all
 select 'abbendir' union all
 select 'abbicheire' union all
@@ -4042,10 +4042,10 @@ select 'zuzard' union all
 select 'überzunichnic'
 go
 
-select * from GESCHMAECKER
+select * from TAB_GESCHMAECKER
 
 -- ANEKTODEN
-insert into ANEKDOTEN (TITEL, LORE, AUTOR, HERKUNFT)
+insert into TAB_ANEKDOTEN (TITEL, LORE, AUTOR, HERKUNFT)
 values
     (
         'Die Lebenschen Schlachten',
@@ -4066,30 +4066,30 @@ values
         'Pythonien'
     )
 
-select * from ANEKDOTEN
+select * from TAB_ANEKDOTEN
 
 -- ERDAEPFELSORTEN_GESCHMAECKER
-insert into ERDAEPFELSORTEN_GESCHMAECKER (ID_ERD, ID_GESCHM)
+insert into TAB_ERDAEPFELSORTEN_GESCHMAECKER (FORK_ERD, FORK_GESCHM)
 values
     (1, 1),
     (1, 2),
     (2, 3),
     (2, 4)
 
-select * from ERDAEPFELSORTEN_GESCHMAECKER
+select * from TAB_ERDAEPFELSORTEN_GESCHMAECKER
 
 -- ERDAEPFELSORTEN_ANEKDOTEN
-insert into ERDAEPFELSORTEN_ANEKDOTEN (ID_ERD, ID_ANEK)
+insert into TAB_ERDAEPFELSORTEN_ANEKDOTEN (FORK_ERD, FORK_ANEK)
 values
     (1, 1),
     (2, 2),
     (1, 3),
     (2, 3)
 
-select * from ERDAEPFELSORTEN_ANEKDOTEN
+select * from TAB_ERDAEPFELSORTEN_ANEKDOTEN
 
 -- GERICHTE
-insert into GERICHTE (NAME, DAUER, SCHWIERIGKEIT, ANLEITUNG)
+insert into TAB_GERICHTE (NAME, DAUER, SCHWIERIGKEIT, ANLEITUNG)
 values
     (
         'Bratkartoffeln',
@@ -4116,10 +4116,10 @@ values
 		'Erdäpfel mit der Schale kochen. Abschütten, schälen und noch heiß durch eine Presse drücken. Auf einer bemehlten Arbeitsfläche mit den restlichen Zutaten verkneten. Eine Rolle formen und für ungefähr 1/2 Stunde abgedeckt bei Zimmertemperatur ruhen lassen. Von der Rolle gleich große Stücke abschneiden und zu Knödeln formen. In einem großen Topf Wasser zum Kochen bringen und salzen. Die Knödeln hineingeben und für ungefähr 15-20 Minuten leicht köcheln lassen. Erdäpfelknödel servieren.'
 	)
 
-select * from GERICHTE
+select * from TAB_GERICHTE
 
 -- ERDAEPFELSORTEN_GERICHTE
-insert into ERDAEPFELSORTEN_GERICHTE (ID_ERD, ID_GER)
+insert into TAB_ERDAEPFELSORTEN_GERICHTE (FORK_ERD, FORK_GER)
 values
     (2, 1),
     (3, 1),
@@ -4129,17 +4129,17 @@ values
 	(3, 3),
 	(1, 4)
 
-select * from ERDAEPFELSORTEN_GERICHTE
+select * from TAB_ERDAEPFELSORTEN_GERICHTE
 
 -- GERICHTE_ANEKDOTEN
-insert into GERICHTE_ANEKDOTEN (ID_GER, ID_ANEK)
+insert into TAB_GERICHTE_ANEKDOTEN (FORK_GER, FORK_ANEK)
 values
     (1, 1)
 
-select * from GERICHTE_ANEKDOTEN
+select * from TAB_GERICHTE_ANEKDOTEN
 
 -- ERDAEPFELSORTEN_GESCHAEFTE
-insert into ERDAEPFELSORTEN_GESCHAEFTE (ID_ERD, ID_GESCH)
+insert into TAB_ERDAEPFELSORTEN_GESCHAEFTE (FORK_ERD, FORK_GESCH)
 values
     (1, 1),
     (1, 2),
@@ -4148,10 +4148,10 @@ values
     (3, 2),
     (3, 3)
 
-select * from ERDAEPFELSORTEN_GESCHAEFTE
+select * from TAB_ERDAEPFELSORTEN_GESCHAEFTE
 
 -- ERDAEPFELSORTEN_GEBIETE
-insert into ERDAEPFELSORTEN_GEBIETE (ID_ERD, ID_GEB)
+insert into TAB_ERDAEPFELSORTEN_GEBIETE (FORK_ERD, FORK_GEB)
 values
     
     (1, 1),
@@ -4160,4 +4160,4 @@ values
     (3, 4),
     (1, 5)
 
-select * from ERDAEPFELSORTEN_GEBIETE
+select * from TAB_ERDAEPFELSORTEN_GEBIETE
