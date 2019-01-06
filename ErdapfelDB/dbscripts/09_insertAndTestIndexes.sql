@@ -10,7 +10,7 @@ select ID from TAB_GESCHMAECKER where BEZEICHNUNG = 'uschmmmmmmmmmmmmmmmmmmmmmmm
 set statistics time off
 go
 
-create unique index GUIDE_GESCHMAECKER on GESCHMAECKER (ID, BEZEICHNUNG)
+create unique index GUIDE_GESCHMAECKER on TAB_GESCHMAECKER (ID, BEZEICHNUNG)
 go
 
 print('after:')
