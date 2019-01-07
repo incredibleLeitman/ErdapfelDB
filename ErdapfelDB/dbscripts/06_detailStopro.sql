@@ -15,25 +15,36 @@ as
 begin
     begin transaction 
     set transaction isolation level read committed /* prevent dirty reads, don't care about non repeatable */
+	begin try
+	
+		declare @ACTUALTABLENAME as varchar(255)
 
-    declare @ACTUALTABLENAME as varchar(255)
+		select @ACTUALTABLENAME = QUOTENAME('VISION_OF_' + @TABLENAME + '_DROPDOWNS')
+		from INFORMATION_SCHEMA.TABLES
+		where TABLE_NAME = @TABLENAME
 
-    select @ACTUALTABLENAME = QUOTENAME('VISION_OF_' + @TABLENAME + '_DROPDOWNS')
-    from INFORMATION_SCHEMA.TABLES
-    where TABLE_NAME = @TABLENAME
+		declare @sql as varchar(max)
+		select @sql = 'select REFERENCED_TABLE, REF_ID, REF_NAME
+		from ' + @ACTUALTABLENAME + ' where ID = ' + cast(@ID as varchar(max))
 
-    declare @sql as varchar(max)
-    select @sql = 'select REFERENCED_TABLE, REF_ID, REF_NAME
-    from ' + @ACTUALTABLENAME + ' where ID = ' + cast(@ID as varchar(max))
+		exec (@sql)
 
-    exec (@sql)
-
-    if @@ROWCOUNT < 1
-    begin 
+		if @@ROWCOUNT < 1
+		begin 
         print 'WARNING: Table empty'
-    end
+		end
 
-    commit transaction 
+		commit transaction 
+	end try
+	begin catch
+		--SELECT ERROR_MESSAGE() AS ErrorMessage;
+		if @@TRANCOUNT > 0	
+		begin
+			--print('rollback')
+			rollback transaction
+		end
+		;throw
+	end catch
 end
 go
 
@@ -46,24 +57,35 @@ as
 begin
     begin transaction 
     set transaction isolation level read committed /* prevent dirty reads, don't care about non repeatable */
+	begin try
+	
+		declare @ACTUALTABLENAME as varchar(255)
 
-    declare @ACTUALTABLENAME as varchar(255)
+		select @ACTUALTABLENAME = QUOTENAME(@TABLENAME)
+		from INFORMATION_SCHEMA.TABLES
+		where TABLE_NAME = @TABLENAME
 
-    select @ACTUALTABLENAME = QUOTENAME(@TABLENAME)
-    from INFORMATION_SCHEMA.TABLES
-    where TABLE_NAME = @TABLENAME
+		declare @sql as varchar(max)
+		select @sql = 'select * from ' + @ACTUALTABLENAME + ' where ID = ' + cast(@ID as varchar(max))
 
-    declare @sql as varchar(max)
-    select @sql = 'select * from ' + @ACTUALTABLENAME + ' where ID = ' + cast(@ID as varchar(max))
+		exec (@sql)
 
-    exec (@sql)
+		if @@ROWCOUNT < 1
+		begin 
+			print 'WARNING: Table empty'
+		end
 
-    if @@ROWCOUNT < 1
-    begin 
-        print 'WARNING: Table empty'
-    end
-
-    commit transaction 
+		commit transaction 
+	end try
+	begin catch
+		--SELECT ERROR_MESSAGE() AS ErrorMessage;
+		if @@TRANCOUNT > 0	
+		begin
+			--print('rollback')
+			rollback transaction
+		end
+		;throw
+	end catch
 end
 go
 
@@ -76,16 +98,27 @@ as
 begin
     begin transaction 
     set transaction isolation level read committed /* prevent dirty reads, don't care about non repeatable */
+	begin try
+	
+		exec ANT_MECH_GET_STATIC_INFO_FOR_ITEM @TABLENAME = @TABLENAME, @ID = @ID
+		exec ANT_MECH_GET_DROPDOWNS_FOR_ITEM @TABLENAME = @TABLENAME, @ID = @ID
 
-    exec ANT_MECH_GET_STATIC_INFO_FOR_ITEM @TABLENAME = @TABLENAME, @ID = @ID
-    exec ANT_MECH_GET_DROPDOWNS_FOR_ITEM @TABLENAME = @TABLENAME, @ID = @ID
+		if @@ROWCOUNT < 1
+		begin 
+			print 'WARNING: Table empty'
+		end
 
-    if @@ROWCOUNT < 1
-    begin 
-        print 'WARNING: Table empty'
-    end
-
-    commit transaction 
+		commit transaction 
+	end try
+	begin catch
+		--SELECT ERROR_MESSAGE() AS ErrorMessage;
+		if @@TRANCOUNT > 0	
+		begin
+			--print('rollback')
+			rollback transaction
+		end
+		;throw
+	end catch
 end
 go
 

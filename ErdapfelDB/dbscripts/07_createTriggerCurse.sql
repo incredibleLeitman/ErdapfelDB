@@ -19,32 +19,37 @@ create trigger MIRAGE_CHECK_SCHWIERIGKEIT
 	after insert, update
 	as
 	begin
-		--print('in trigger')
-		declare CURSE_OF_CHECK_SCHWIERIGKEIT cursor
-			forward_only read_only 
-		for
-			select ID, SCHWIERIGKEIT
-			from TAB_GERICHTE
-		declare @ID int
-		declare @SCHWIERIGKEIT int
-		open CURSE_OF_CHECK_SCHWIERIGKEIT
-		fetch next from CURSE_OF_CHECK_SCHWIERIGKEIT
-		into @ID, @SCHWIERIGKEIT
-
-		while @@fetch_status = 0
-		begin
-			if @SCHWIERIGKEIT not between 1 and 9
-				begin
-				declare @msg varchar(255) = 'Wrong value (' + cast(@SCHWIERIGKEIT as varchar(10)) + ') for id = ' + cast(@ID as varchar(10)) + 
-					'. Level of difficulty must be between 1 and 9.';
-				throw 51000, @msg, 1;
-				end
+		begin try
+			--print('in trigger')
+			declare CURSE_OF_CHECK_SCHWIERIGKEIT cursor
+				forward_only read_only 
+			for
+				select ID, SCHWIERIGKEIT
+				from TAB_GERICHTE
+			declare @ID int
+			declare @SCHWIERIGKEIT int
+			open CURSE_OF_CHECK_SCHWIERIGKEIT
 			fetch next from CURSE_OF_CHECK_SCHWIERIGKEIT
 			into @ID, @SCHWIERIGKEIT
-		end
-		--print('closing cursor')
-		close CURSE_OF_CHECK_SCHWIERIGKEIT
-		deallocate CURSE_OF_CHECK_SCHWIERIGKEIT
+
+			while @@fetch_status = 0
+			begin
+				if @SCHWIERIGKEIT not between 1 and 9
+					begin
+					declare @msg varchar(255) = 'Wrong value (' + cast(@SCHWIERIGKEIT as varchar(10)) + ') for id = ' + cast(@ID as varchar(10)) + 
+						'. Level of difficulty must be between 1 and 9.';
+					throw 51000, @msg, 1;
+					end
+				fetch next from CURSE_OF_CHECK_SCHWIERIGKEIT
+				into @ID, @SCHWIERIGKEIT
+			end
+			--print('closing cursor')
+			close CURSE_OF_CHECK_SCHWIERIGKEIT
+			deallocate CURSE_OF_CHECK_SCHWIERIGKEIT
+		end try
+		begin catch
+			;throw
+		end catch
 	end
 go
 
@@ -56,31 +61,36 @@ create trigger MIRAGE_CHECK_ERTRAEGLICHKEIT
 	after insert, update
 	as
 	begin
-		--print('in trigger')
-		declare CURSE_OF_CHECK_ERTRAEGLICHKEIT cursor
-			forward_only read_only 
-		for
-			select ID, ERTRAEGLICHKEIT
-			from TAB_GESCHAEFTE
-		declare @ID int
-		declare @ERTRAEGLICHKEIT int
-		open CURSE_OF_CHECK_ERTRAEGLICHKEIT
-		fetch next from CURSE_OF_CHECK_ERTRAEGLICHKEIT
-		into @ID, @ERTRAEGLICHKEIT
-
-		while @@fetch_status = 0
-		begin
-			if @ERTRAEGLICHKEIT not between 1 and 9
-				begin
-				declare @msg varchar(255) = 'Wrong value (' + cast(@ERTRAEGLICHKEIT as varchar(10)) + ') for id = ' + cast(@ID as varchar(10)) + 
-					'. Level of difficulty must be between 1 and 9.';
-				throw 51000, @msg, 1;
-				end
+		begin try
+			--print('in trigger')
+			declare CURSE_OF_CHECK_ERTRAEGLICHKEIT cursor
+				forward_only read_only 
+			for
+				select ID, ERTRAEGLICHKEIT
+				from TAB_GESCHAEFTE
+			declare @ID int
+			declare @ERTRAEGLICHKEIT int
+			open CURSE_OF_CHECK_ERTRAEGLICHKEIT
 			fetch next from CURSE_OF_CHECK_ERTRAEGLICHKEIT
 			into @ID, @ERTRAEGLICHKEIT
-		end
-		--print('closing cursor')
-		close CURSE_OF_CHECK_ERTRAEGLICHKEIT
-		deallocate CURSE_OF_CHECK_ERTRAEGLICHKEIT
+
+			while @@fetch_status = 0
+			begin
+				if @ERTRAEGLICHKEIT not between 1 and 9
+					begin
+					declare @msg varchar(255) = 'Wrong value (' + cast(@ERTRAEGLICHKEIT as varchar(10)) + ') for id = ' + cast(@ID as varchar(10)) + 
+						'. Level of difficulty must be between 1 and 9.';
+					throw 51000, @msg, 1;
+					end
+				fetch next from CURSE_OF_CHECK_ERTRAEGLICHKEIT
+				into @ID, @ERTRAEGLICHKEIT
+			end
+			--print('closing cursor')
+			close CURSE_OF_CHECK_ERTRAEGLICHKEIT
+			deallocate CURSE_OF_CHECK_ERTRAEGLICHKEIT
+		end try
+		begin catch
+			;throw
+		end catch
 	end
 go

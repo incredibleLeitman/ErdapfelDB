@@ -21,40 +21,51 @@ as
 begin
     begin transaction 
     set transaction isolation level read committed /* prevent dirty reads, don't care about non repeatable */
-
-    declare @ACTUALTABLENAME as varchar(255)
-
-    select @ACTUALTABLENAME = QUOTENAME(@TABLENAME)
-    from INFORMATION_SCHEMA.TABLES
-    where TABLE_NAME = @TABLENAME
+	begin try
 	
-	declare @cols as varchar(max)
-	if @ACTUALTABLENAME = '[TAB_ANEKDOTEN]'
-		set @cols = 'ID, TITEL'
-    else if @ACTUALTABLENAME = '[TAB_ERDAEPFELSORTEN]'
-		set @cols = 'ID, NAME'
-    else if @ACTUALTABLENAME = '[TAB_GEBIETE]'
-		set @cols = 'ID, REGION'
-    else if @ACTUALTABLENAME = '[TAB_GERICHTE]'
-		set @cols = 'ID, NAME'
-    else if @ACTUALTABLENAME = '[TAB_GESCHAEFTE]'
-		set @cols = 'ID, NAME'
-    else if @ACTUALTABLENAME = '[TAB_GESCHMAECKER]'
-		set @cols = 'ID, BEZEICHNUNG'
-	else 
-		print 'ERROR: Invalid Tablename: ' + @ACTUALTABLENAME
+		declare @ACTUALTABLENAME as varchar(255)
 
-	declare @sql as varchar(max)
-    select @sql = 'select ' + @cols + ' from ' + @ACTUALTABLENAME
+		select @ACTUALTABLENAME = QUOTENAME(@TABLENAME)
+		from INFORMATION_SCHEMA.TABLES
+		where TABLE_NAME = @TABLENAME
+	
+		declare @cols as varchar(max)
+		if @ACTUALTABLENAME = '[TAB_ANEKDOTEN]'
+			set @cols = 'ID, TITEL'
+		else if @ACTUALTABLENAME = '[TAB_ERDAEPFELSORTEN]'
+			set @cols = 'ID, NAME'
+		else if @ACTUALTABLENAME = '[TAB_GEBIETE]'
+			set @cols = 'ID, REGION'
+		else if @ACTUALTABLENAME = '[TAB_GERICHTE]'
+			set @cols = 'ID, NAME'
+		else if @ACTUALTABLENAME = '[TAB_GESCHAEFTE]'
+			set @cols = 'ID, NAME'
+		else if @ACTUALTABLENAME = '[TAB_GESCHMAECKER]'
+			set @cols = 'ID, BEZEICHNUNG'
+		else 
+			print 'ERROR: Invalid Tablename: ' + @ACTUALTABLENAME
 
-	exec (@sql)
+		declare @sql as varchar(max)
+		select @sql = 'select ' + @cols + ' from ' + @ACTUALTABLENAME
 
-    if @@ROWCOUNT < 1
-    begin 
-        print 'WARNING: Table empty'
-    end
+		exec (@sql)
 
-    commit transaction 
+		if @@ROWCOUNT < 1
+		begin 
+			print 'WARNING: Table empty'
+		end
+
+		commit transaction 
+	end try
+	begin catch
+		--SELECT ERROR_MESSAGE() AS ErrorMessage;
+		if @@TRANCOUNT > 0	
+		begin
+			--print('rollback')
+			rollback transaction
+		end
+		;throw
+	end catch
 end
 go
 
