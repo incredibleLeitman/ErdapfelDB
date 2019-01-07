@@ -24,10 +24,15 @@ begin
 	begin try
 	
 		declare @ACTUALTABLENAME as varchar(255)
-
-		select @ACTUALTABLENAME = QUOTENAME(@TABLENAME)
-		from INFORMATION_SCHEMA.TABLES
-		where TABLE_NAME = @TABLENAME
+		
+		begin try
+			select @ACTUALTABLENAME = QUOTENAME(@TABLENAME)
+			from INFORMATION_SCHEMA.TABLES
+			where TABLE_NAME = @TABLENAME
+		end try
+		begin catch
+			raiserror('ERROR: Selecting a table name from the inforamtion schema failed', 11, 1)
+		end catch
 	
 		declare @cols as varchar(max)
 		if @ACTUALTABLENAME = '[TAB_ANEKDOTEN]'
@@ -43,7 +48,7 @@ begin
 		else if @ACTUALTABLENAME = '[TAB_GESCHMAECKER]'
 			set @cols = 'ID, BEZEICHNUNG'
 		else 
-			print 'ERROR: Invalid Tablename: ' + @ACTUALTABLENAME
+			raiserror('ERROR: Could not create procedure. Invalid Tablename: %s', 12, 1, @ACTUALTABLENAME)
 
 		declare @sql as varchar(max)
 		select @sql = 'select ' + @cols + ' from ' + @ACTUALTABLENAME
@@ -52,7 +57,7 @@ begin
 
 		if @@ROWCOUNT < 1
 		begin 
-			print 'WARNING: Table empty'
+			raiserror('WARNING: Table empty (it is severely lacking in rows)', 5, 1)
 		end
 
 		commit transaction 
