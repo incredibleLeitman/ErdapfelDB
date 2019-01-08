@@ -39,6 +39,11 @@ begin
     begin transaction 
 	set transaction isolation level read committed /* prevent dirty reads, don't care about non repeatable */
 	begin try
+		if (@DAUER < 0)
+		begin
+			raiserror('WARNING: Potato dishes should not grant the ability to time-travel (DAUER in GERICHTE should not be negative). [few heed them now, they move along]', 6, 1)
+		end
+
 		insert into TAB_GERICHTE (NAME, DAUER, SCHWIERIGKEIT, ANLEITUNG) values (@NAME, @DAUER, @SCHWIERIGKEIT, @ANLEITUNG)
 		declare @ID int = SCOPE_IDENTITY();
 		--print(@ID)
@@ -55,7 +60,16 @@ begin
 			begin
 				set @VALUE = (select top 1 ITEM from @TABLE_ANEK where ID = @LOOP)
 				--print(@VALUE)
-				insert into TAB_GERICHTE_ANEKDOTEN (FORK_GER, FORK_ANEK) values (@ID, @VALUE) 
+				if((select count (*) from TAB_ANEKDOTEN where ID = @VALUE) = 0)
+				begin
+					declare @errm varchar(255)
+					set @errm = 'ERROR: No ID ' + cast(@VALUE as varchar(10)) + ' in TAB_ANEKDOTEN. [our roots we give, elude undoing]'
+					raiserror('%s', 17, 3, @errm)
+				end
+				else
+				begin
+					insert into TAB_GERICHTE_ANEKDOTEN (FORK_GER, FORK_ANEK) values (@ID, @VALUE) 
+				end
 				set @LOOP = @LOOP + 1
 			end
 		end
@@ -72,7 +86,19 @@ begin
 			begin
 				set @VALUE_ERD = (select top 1 ITEM from @TABLE_ERD where ID = @LOOP_ERD)
 				--print(@VALUE_ERD)
-				insert into TAB_ERDAEPFELSORTEN_GERICHTE (FORK_ERD, FORK_GER) values (@VALUE_ERD, @ID) 
+				print('test1')
+				if((select count (*) from TAB_ERDAEPFELSORTEN where ID = @VALUE_ERD) = 0)
+				begin
+					print('test2')
+					declare @errm2 varchar(255)
+					set @errm2 = 'ERROR: No ID ' + cast(@VALUE_ERD as varchar(10)) + ' in TAB_ERDAEPFELSORTEN. [our roots we give, elude undoing]'
+					raiserror('%s', 17, 4, @errm2)
+				end
+				else
+				begin
+					print('test3')
+					insert into TAB_ERDAEPFELSORTEN_GERICHTE (FORK_ERD, FORK_GER) values (@VALUE_ERD, @ID)
+				end
 				set @LOOP_ERD = @LOOP_ERD + 1
 			end
 		end
@@ -99,10 +125,15 @@ begin
     begin transaction 
 	set transaction isolation level read committed /* prevent dirty reads, don't care about non repeatable */
 	begin try
+		if (@DAUER < 0)
+		begin
+			raiserror('WARNING: Potatoe dishes should not grant the ability to time-travel (DAUER in GERICHTE should not be negative). [few heed them now, they move along]', 6, 2)
+		end
+
 		if (select count(ID) from TAB_GERICHTE where ID = @ID) = 0
 		begin
-			declare @msg varchar(255) = 'Given ID (' + cast(@ID as varchar(10)) + ') does not exist, try again.';
-			throw 51000, @msg, 1
+			declare @errm varchar(255) = 'ERROR: Given ID (' + cast(@ID as varchar(10)) + ') does not exist, try again. [potatoes save us from it''s ruin]';
+			raiserror('%s', 18, 1, @errm)
 		end
 		else
 		begin
@@ -158,7 +189,17 @@ begin
 			begin
 				set @VALUE_ERD = (select top 1 ITEM from @TABLE_ERD where ID = @LOOP_ERD)
 				--print(@VALUE_ERD)
-				insert into TAB_ERDAEPFELSORTEN_GESCHAEFTE (FORK_ERD, FORK_GESCH) values (@VALUE_ERD, @ID) 
+				if((select count (*) from TAB_ERDAEPFELSORTEN where ID = @VALUE_ERD) = 0)
+				begin
+					declare @errm varchar(255)
+					set @errm = 'ERROR: No ID ' + cast(@VALUE_ERD as varchar(10)) + ' in TAB_ERDAEPFELSORTEN. [our roots we give, elude undoing]'
+					raiserror('%s', 17, 5, @errm)
+				end
+				else
+				begin
+					insert into TAB_ERDAEPFELSORTEN_GESCHAEFTE (FORK_ERD, FORK_GESCH) values (@VALUE_ERD, @ID) 
+				end
+
 				set @LOOP_ERD = @LOOP_ERD + 1
 			end
 		end
@@ -187,8 +228,8 @@ begin
 	begin try
 		if (select count(ID) from TAB_GESCHAEFTE where ID = @ID) = 0
 		begin
-			declare @msg varchar(255) = 'Given ID (' + cast(@ID as varchar(10)) + ') does not exist, try again.';
-			throw 51000, @msg, 1
+			declare @errm varchar(255) = 'ERROR: Given ID (' + cast(@ID as varchar(10)) + ') does not exist, try again. [potatoes save us from it''s ruin]';
+			raiserror('%s', 18, 2, @errm)
 		end
 		else
 		begin

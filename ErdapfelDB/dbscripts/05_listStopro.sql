@@ -31,7 +31,7 @@ begin
 			where TABLE_NAME = @TABLENAME
 		end try
 		begin catch
-			raiserror('ERROR: Selecting a table name from the inforamtion schema failed', 11, 1)
+			raiserror('ERROR: Selecting a table name from the inforamtion schema failed. [strange times are nigh t''has been foretold]', 11, 1)
 		end catch
 	
 		declare @cols as varchar(max)
@@ -48,7 +48,7 @@ begin
 		else if @ACTUALTABLENAME = '[TAB_GESCHMAECKER]'
 			set @cols = 'ID, BEZEICHNUNG'
 		else 
-			raiserror('ERROR: Invalid Tablename: %s', 12, 1, @TABLENAME)
+			raiserror('ERROR: Invalid Tablename: %s. [must seek it now, that earthen fold]', 12, 1, @TABLENAME)
 
 		declare @sql as varchar(max)
 		select @sql = 'select ' + @cols + ' from ' + @ACTUALTABLENAME
@@ -57,7 +57,7 @@ begin
 
 		if @@ROWCOUNT < 1
 		begin 
-			raiserror('WARNING: Table %s empty (it is severely lacking in rows)', 5, 1, @ACTUALTABLENAME)
+			raiserror('WARNING: Table %s empty (it is severely lacking in rows). [grave warnings told in ancient songs]', 5, 1, @ACTUALTABLENAME)
 		end
 
 		commit transaction 

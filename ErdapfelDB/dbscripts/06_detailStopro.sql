@@ -25,14 +25,14 @@ begin
 			where TABLE_NAME = @TABLENAME
 		end try
 		begin catch
-			raiserror('ERROR: Selecting a table name from the inforamtion schema failed', 11, 2)
+			raiserror('ERROR: Selecting a table name from the inforamtion schema failed. [strange times are nigh t''has been foretold]', 11, 2)
 		end catch
 		
 		if @ACTUALTABLENAME is null
 		begin
 			declare @errm as varchar(max)
 			set @errm = 'VISION_OF_' + @TABLENAME + '_DROPDOWNS'
-			raiserror('ERROR: Invalid Tablename: %s', 12, 2, @errm)
+			raiserror('ERROR: Invalid Tablename: %s. [must seek it now, that earthen fold]', 12, 2, @errm)
 		end
 
 		declare @sql as varchar(max)
@@ -51,7 +51,7 @@ begin
 		begin 
 			declare @errm2 as varchar(max)
 			set @errm2 = @ACTUALTABLENAME + ', ID ' +  cast(@ID as varchar(max))
-			raiserror('WARNING: No results for table %s', 5, 2, @errm2)
+			raiserror('WARNING: No results for table %s. [grave warnings told in ancient songs]', 5, 2, @errm2)
 		end
 		
 		commit transaction 
@@ -87,12 +87,12 @@ begin
 			where TABLE_NAME = @TABLENAME
 		end try
 		begin catch
-			raiserror('ERROR: Selecting a table name from the inforamtion schema failed', 11, 3)
+			raiserror('ERROR: Selecting a table name from the inforamtion schema failed. [strange times are nigh t''has been foretold]', 11, 3)
 		end catch
 		
 		if @ACTUALTABLENAME is null
 		begin
-			raiserror('ERROR: Invalid Tablename: %s', 12, 3, @TABLENAME)
+			raiserror('ERROR: Invalid Tablename: %s. [must seek it now, that earthen fold]', 12, 3, @TABLENAME)
 		end
 
 		declare @sql as varchar(max)
@@ -109,7 +109,7 @@ begin
 		begin 
 			declare @errm2 as varchar(max)
 			set @errm2 = @ACTUALTABLENAME + ', ID ' +  cast(@ID as varchar(max))
-			raiserror('WARNING: No results for table %s', 5, 2, @errm2)
+			raiserror('WARNING: No results for table %s. [grave warnings told in ancient songs]', 5, 3, @errm2)
 		end
 
 		commit transaction 
@@ -144,7 +144,7 @@ begin
 		begin 
 			declare @errm2 as varchar(max)
 			set @errm2 = @TABLENAME + ', ID ' +  cast(@ID as varchar(max))
-			raiserror('WARNING: No results for table %s', 5, 2, @errm2)
+			raiserror('WARNING: No results for table %s. [grave warnings told in ancient songs]', 5, 4, @errm2)
 		end
 		
 
