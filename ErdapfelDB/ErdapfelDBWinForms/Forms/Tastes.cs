@@ -22,8 +22,7 @@ namespace ErdapfelDBWinForms
                 group.MouseClick += new MouseEventHandler(base.GroupBox_MouseClicked);
             }
 
-            List<BasicModel> list = DBConnection.GetAllModelsOfType(typeof(Taste));
-            listBox1.Items.AddRange(list.ToArray());
+            FillList(DBConnection.GetAllModelsOfType(typeof(Taste)));
 
             //listBox1.SelectedItem = i_taste;
             if (i_taste != null)
@@ -39,9 +38,32 @@ namespace ErdapfelDBWinForms
             }
         }
 
+        private void FillList (List<BasicModel> i_list)
+        {
+            listBox1.Items.Clear();
+            listBox1.Items.AddRange(i_list.ToArray());
+        }
+
         private void button_Click(object sender, EventArgs e)
         {
-            base.Button_Click(sender, e);
+            Button button = (Button)sender;
+            if (button == button10) // search
+            {
+                if (String.IsNullOrEmpty(textBox1.Text) == false)
+                {
+                    FillList(DBConnection.SearchForTaste(textBox1.Text));
+                    button11.Visible = true;
+                }
+            }
+            else if (button == button11) // delete search
+            {
+                FillList(DBConnection.GetAllModelsOfType(typeof(Taste)));
+                button11.Visible = false;
+            }
+            else
+            {
+                Button_Click(sender, e);
+            }
         }
 
         private void listBox1_SelectedIndexChanged(object sender, EventArgs e)

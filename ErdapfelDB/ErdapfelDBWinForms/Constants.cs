@@ -27,5 +27,6 @@ namespace ErdapfelDBWinForms
         public const string SP_DETAIL = "ANT_MECH_GET_ALL_INFO_FOR_ITEM";
         public const string SP_INSERT_RECIPE = "ANT_MECH_INSERT_GERICHTE";
         public const string SP_UPDATE_RECIPE = "ANT_MECH_UPDATE_GERICHTE";
+        public const string SP_SEARCH_TASTE = "ANT_MECH_SEARCH_GESCHMACKER";
     }
 }
