@@ -94,3 +94,18 @@ create trigger MIRAGE_CHECK_ERTRAEGLICHKEIT
 		end catch
 	end
 go
+
+-- Safety trigger for production database
+-- Comment this in for releases!
+drop trigger if exists MIRAGE_DROP_SAFETY
+go
+
+/*create trigger MIRAGE_DROP_SAFETY
+	on database
+	for drop_table
+	as 
+	begin
+		raiserror('ERROR: Trigger MIRAGE_DROP_SAFETY must be disabled to drop table!', 15, 1)
+		rollback
+	end
+go*/
