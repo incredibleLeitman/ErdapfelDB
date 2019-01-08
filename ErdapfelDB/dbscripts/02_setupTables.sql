@@ -12,6 +12,17 @@ drop table if exists
 	GERICHTE_ANEKDOTEN,	GERICHTE, ERDAEPFELSORTEN,
 	GESCHMAECKER, GEBIETE, GESCHAEFTE, ANEKDOTEN
 go
+
+-- drop tables
+drop table if exists 
+	TAB_ERDAEPFELSORTEN_GERICHTE, 
+	TAB_ERDAEPFELSORTEN_GESCHMAECKER,
+	TAB_ERDAEPFELSORTEN_GEBIETE, 
+	TAB_ERDAEPFELSORTEN_GESCHAEFTE,
+	TAB_ERDAEPFELSORTEN_ANEKDOTEN, 
+	TAB_GERICHTE_ANEKDOTEN,	TAB_GERICHTE, TAB_ERDAEPFELSORTEN,
+	TAB_GESCHMAECKER, TAB_GEBIETE, TAB_GESCHAEFTE, TAB_ANEKDOTEN
+go
 	
 -- deprecated	
 drop trigger if exists MICRO_AGGRESSION_CHECK_VALUES
@@ -24,7 +35,6 @@ drop trigger if exists MIRAGE_CHECK_SCHWIERIGKEIT
 drop trigger if exists MIRAGE_CHECK_ERTRAEGLICHKEIT
 go
 
-drop table if exists TAB_GERICHTE
 if object_id(N'dbo.TAB_GERICHTE', N'U') is null
 create table TAB_GERICHTE
 (
@@ -38,7 +48,6 @@ create table TAB_GERICHTE
 )
 go	
 
-drop table if exists TAB_GEBIETE
 if object_id(N'dbo.TAB_GEBIETE', N'U') is null
 create table TAB_GEBIETE
 (
@@ -49,7 +58,6 @@ create table TAB_GEBIETE
 )
 go
 
-drop table if exists TAB_ERDAEPFELSORTEN
 if object_id(N'dbo.TAB_ERDAEPFELSORTEN', N'U') is null
 create table TAB_ERDAEPFELSORTEN
 (
@@ -62,7 +70,6 @@ create table TAB_ERDAEPFELSORTEN
 )
 go
 
-drop table if exists TAB_GESCHMAECKER
 if object_id(N'dbo.TAB_GESCHMAECKER', N'U') is null
 create table TAB_GESCHMAECKER
 (
@@ -71,7 +78,6 @@ create table TAB_GESCHMAECKER
 )
 go
 
-drop table if exists TAB_GESCHAEFTE
 if object_id(N'dbo.TAB_GESCHAEFTE', N'U') is null
 create table TAB_GESCHAEFTE
 (
@@ -81,7 +87,6 @@ create table TAB_GESCHAEFTE
 )
 go
 
-drop table if exists TAB_ANEKDOTEN
 if object_id(N'dbo.TAB_ANEKDOTEN', N'U') is null
 create table TAB_ANEKDOTEN
 (
@@ -94,7 +99,6 @@ create table TAB_ANEKDOTEN
 )
 go
 
-drop table if exists TAB_ERDAEPFELSORTEN_GERICHTE
 if object_id(N'dbo.TAB_ERDAEPFELSORTEN_GERICHTE', N'U') is null
 create table TAB_ERDAEPFELSORTEN_GERICHTE
 (
@@ -103,7 +107,6 @@ create table TAB_ERDAEPFELSORTEN_GERICHTE
 )
 go
 
-drop table if exists TAB_ERDAEPFELSORTEN_GESCHMAECKER
 if object_id(N'dbo.TAB_ERDAEPFELSORTEN_GESCHMAECKER', N'U') is null
 create table TAB_ERDAEPFELSORTEN_GESCHMAECKER
 (
@@ -113,7 +116,6 @@ create table TAB_ERDAEPFELSORTEN_GESCHMAECKER
 go
 
 --ANBAUGEBIETE
-drop table if exists TAB_ERDAEPFELSORTEN_GEBIETE
 if object_id(N'dbo.TAB_ERDAEPFELSORTEN_GEBIETE', N'U') is null
 create table TAB_ERDAEPFELSORTEN_GEBIETE
 (
@@ -122,7 +124,6 @@ create table TAB_ERDAEPFELSORTEN_GEBIETE
 )
 go
 
-drop table if exists TAB_ERDAEPFELSORTEN_GESCHAEFTE
 if object_id(N'dbo.TAB_ERDAEPFELSORTEN_GESCHAEFTE', N'U') is null
 create table TAB_ERDAEPFELSORTEN_GESCHAEFTE
 (
@@ -131,7 +132,6 @@ create table TAB_ERDAEPFELSORTEN_GESCHAEFTE
 )
 go
 
-drop table if exists TAB_ERDAEPFELSORTEN_ANEKDOTEN
 if object_id(N'dbo.TAB_ERDAEPFELSORTEN_ANEKDOTEN', N'U') is null
 create table TAB_ERDAEPFELSORTEN_ANEKDOTEN
 (
@@ -140,7 +140,6 @@ create table TAB_ERDAEPFELSORTEN_ANEKDOTEN
 )
 go
 
-drop table if exists TAB_GERICHTE_ANEKDOTEN
 if object_id(N'dbo.TAB_GERICHTE_ANEKDOTEN', N'U') is null
 create table TAB_GERICHTE_ANEKDOTEN
 (
