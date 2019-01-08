@@ -1,0 +1,30 @@
+severity 11; state 1 -> in ANT_MECH_LIST_TABLE_ENTRIES(05): failed to execute a select statement on the information schema, that is needed for checking if tablename exists
+severity 11; state 2 -> in ANT_MECH_GET_DROPDOWNS_FOR_ITEM(06): [same as last]
+severity 11; state 3 -> in ANT_MECH_GET_STATIC_INFO_FOR_ITEM(06): [same as last]
+
+severity 12; state 1 -> in ANT_MECH_LIST_TABLE_ENTRIES(05): raised when table name does not exist
+severity 12; state 2 -> in ANT_MECH_GET_DROPDOWNS_FOR_ITEM(06): [same as last]
+severity 12; state 3 -> in ANT_MECH_GET_STATIC_INFO_FOR_ITEM(06): [same as last]
+
+severity 5; state 1 -> in ANT_MECH_LIST_TABLE_ENTRIES(05): warn that no rows were returned (no results)
+severity 5; state 2 -> in ANT_MECH_GET_DROPDOWNS_FOR_ITEM(06): [same as last]
+severity 5; state 3 -> in ANT_MECH_GET_STATIC_INFO_FOR_ITEM(06): [same as last]
+severity 5; state 4 -> in ANT_MECH_GET_ALL_INFO_FOR_ITEM(06): [same as last]
+
+severity 15; state 1 -> in MIRAGE_DROP_SAFETY(07): the trigger is meant to protect tables from exidental dropage; disable it if you really meant to engage in table dropping
+
+severity 16; state 1 -> in MIRAGE_CHECK_SCHWIERIGKEIT(07): despite the trigger being on insert or update, the table is empty. This shouldn't happen
+severity 16; state 2 -> in MIRAGE_CHECK_ERTRAEGLICHKEIT(07): [same as last]
+
+severity 17; state 1 -> in MIRAGE_CHECK_SCHWIERIGKEIT(07): SCHWIERIGKEIT from TAB_GERICHTE has invalid value (should be within [1; 9])
+severity 17; state 2 -> in MIRAGE_CHECK_ERTRAEGLICHKEIT(07): ERTRAEGLICHKEIT from TAB_GESCHAEFTE has invalid value (should be within [1; 9])
+
+
+
+
+severity 1-10 -> warning
+severity 11-14 -> not too severe, but no need to continue with stored procedure
+severity 15-19 -> severe, abort needed
+severity 20+ -> we've got a problem
+
+

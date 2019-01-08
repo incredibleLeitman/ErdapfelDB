@@ -18,10 +18,22 @@ begin
 	begin try
 	
 		declare @ACTUALTABLENAME as varchar(255)
-
-		select @ACTUALTABLENAME = QUOTENAME('VISION_OF_' + @TABLENAME + '_DROPDOWNS')
-		from INFORMATION_SCHEMA.TABLES
-		where TABLE_NAME = @TABLENAME
+		
+		begin try
+			select @ACTUALTABLENAME = QUOTENAME('VISION_OF_' + @TABLENAME + '_DROPDOWNS')
+			from INFORMATION_SCHEMA.TABLES
+			where TABLE_NAME = @TABLENAME
+		end try
+		begin catch
+			raiserror('ERROR: Selecting a table name from the inforamtion schema failed', 11, 2)
+		end catch
+		
+		if @ACTUALTABLENAME is null
+		begin
+			declare @errm as varchar(max)
+			set @errm = 'VISION_OF_' + @TABLENAME + '_DROPDOWNS'
+			raiserror('ERROR: Invalid Tablename: %s', 12, 2, @errm)
+		end
 
 		declare @sql as varchar(max)
 		select @sql = 'select REFERENCED_TABLE, REF_ID, REF_NAME
@@ -29,11 +41,19 @@ begin
 
 		exec (@sql)
 
-		if @@ROWCOUNT < 1
+		
+		if 0 = 1
 		begin 
-        print 'WARNING: Table empty'
+			print'' --for some reason, the database needs this to understand that 0 < 1; but hey, don't be too hard on it, it's just a potatoe
 		end
 
+		if @@ROWCOUNT < 1
+		begin 
+			declare @errm2 as varchar(max)
+			set @errm2 = @ACTUALTABLENAME + ', ID ' +  cast(@ID as varchar(max))
+			raiserror('WARNING: No results for table %s', 5, 2, @errm2)
+		end
+		
 		commit transaction 
 	end try
 	begin catch
@@ -61,18 +81,35 @@ begin
 	
 		declare @ACTUALTABLENAME as varchar(255)
 
-		select @ACTUALTABLENAME = QUOTENAME(@TABLENAME)
-		from INFORMATION_SCHEMA.TABLES
-		where TABLE_NAME = @TABLENAME
+		begin try
+			select @ACTUALTABLENAME = QUOTENAME(@TABLENAME)
+			from INFORMATION_SCHEMA.TABLES
+			where TABLE_NAME = @TABLENAME
+		end try
+		begin catch
+			raiserror('ERROR: Selecting a table name from the inforamtion schema failed', 11, 3)
+		end catch
+		
+		if @ACTUALTABLENAME is null
+		begin
+			raiserror('ERROR: Invalid Tablename: %s', 12, 3, @TABLENAME)
+		end
 
 		declare @sql as varchar(max)
 		select @sql = 'select * from ' + @ACTUALTABLENAME + ' where ID = ' + cast(@ID as varchar(max))
 
 		exec (@sql)
 
-		if @@ROWCOUNT < 1
+		if 0 = 1
 		begin 
-			print 'WARNING: Table empty'
+			print'' --for some reason, the database needs this to understand that 0 < 1; but hey, don't be too hard on it, it's just a potatoe
+		end
+
+		if @@ROWCOUNT < 1 
+		begin 
+			declare @errm2 as varchar(max)
+			set @errm2 = @ACTUALTABLENAME + ', ID ' +  cast(@ID as varchar(max))
+			raiserror('WARNING: No results for table %s', 5, 2, @errm2)
 		end
 
 		commit transaction 
@@ -105,8 +142,11 @@ begin
 
 		if @@ROWCOUNT < 1
 		begin 
-			print 'WARNING: Table empty'
+			declare @errm2 as varchar(max)
+			set @errm2 = @TABLENAME + ', ID ' +  cast(@ID as varchar(max))
+			raiserror('WARNING: No results for table %s', 5, 2, @errm2)
 		end
+		
 
 		commit transaction 
 	end try

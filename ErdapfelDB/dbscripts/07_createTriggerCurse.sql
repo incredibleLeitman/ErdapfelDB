@@ -21,6 +21,12 @@ create trigger MIRAGE_CHECK_SCHWIERIGKEIT
 	begin
 		begin try
 			--print('in trigger')
+
+			if (select count(ID) from TAB_GERICHTE) = 0
+			begin
+				raiserror('ERROR: TAB_GERICHTE apears to be empty - MIRAGE_CHECK_SCHWIERIGKEIT not executed', 16, 1)
+			end
+
 			declare CURSE_OF_CHECK_SCHWIERIGKEIT cursor
 				forward_only read_only 
 			for
@@ -36,9 +42,9 @@ create trigger MIRAGE_CHECK_SCHWIERIGKEIT
 			begin
 				if @SCHWIERIGKEIT not between 1 and 9
 					begin
-					declare @msg varchar(255) = 'Wrong value (' + cast(@SCHWIERIGKEIT as varchar(10)) + ') for id = ' + cast(@ID as varchar(10)) + 
-						'. Level of difficulty must be between 1 and 9.';
-					throw 51000, @msg, 1;
+						declare @errm varchar(255) = 'ERROR: Wrong value (' + cast(@SCHWIERIGKEIT as varchar(10)) + ') for SCHWIERIGKEIT on id = ' + cast(@ID as varchar(10)) + 
+							'. Level of difficulty must be between 1 and 9.';
+						raiserror('%s', 17, 1, @errm)
 					end
 				fetch next from CURSE_OF_CHECK_SCHWIERIGKEIT
 				into @ID, @SCHWIERIGKEIT
@@ -48,7 +54,16 @@ create trigger MIRAGE_CHECK_SCHWIERIGKEIT
 			deallocate CURSE_OF_CHECK_SCHWIERIGKEIT
 		end try
 		begin catch
+			if cursor_status('global', 'CURSE_OF_CHECK_SCHWIERIGKEIT')>=-1
+			begin
+				if cursor_status('global', 'CURSE_OF_CHECK_SCHWIERIGKEIT')>-1
+				begin
+					close CURSE_OF_CHECK_SCHWIERIGKEIT
+				end
+				deallocate CURSE_OF_CHECK_SCHWIERIGKEIT
+			end
 			;throw
+			rollback
 		end catch
 	end
 go
@@ -63,6 +78,12 @@ create trigger MIRAGE_CHECK_ERTRAEGLICHKEIT
 	begin
 		begin try
 			--print('in trigger')
+
+			if (select count(ID) from TAB_GESCHAEFTE) = 0
+			begin
+				raiserror('ERROR: TAB_GESCHAEFTE apears to be empty - MIRAGE_CHECK_ERTRAEGLICHKEIT not executed', 16, 2)
+			end
+
 			declare CURSE_OF_CHECK_ERTRAEGLICHKEIT cursor
 				forward_only read_only 
 			for
@@ -78,9 +99,9 @@ create trigger MIRAGE_CHECK_ERTRAEGLICHKEIT
 			begin
 				if @ERTRAEGLICHKEIT not between 1 and 9
 					begin
-					declare @msg varchar(255) = 'Wrong value (' + cast(@ERTRAEGLICHKEIT as varchar(10)) + ') for id = ' + cast(@ID as varchar(10)) + 
-						'. Level of difficulty must be between 1 and 9.';
-					throw 51000, @msg, 1;
+						declare @errm varchar(255) = 'ERROR: Wrong value (' + cast(@ERTRAEGLICHKEIT as varchar(10)) + ') for ERTRAEGLICHKEIT on id = ' + cast(@ID as varchar(10)) + 
+							'. Level of difficulty must be between 1 and 9.';
+						raiserror('%s', 17, 2, @errm)
 					end
 				fetch next from CURSE_OF_CHECK_ERTRAEGLICHKEIT
 				into @ID, @ERTRAEGLICHKEIT
@@ -90,7 +111,16 @@ create trigger MIRAGE_CHECK_ERTRAEGLICHKEIT
 			deallocate CURSE_OF_CHECK_ERTRAEGLICHKEIT
 		end try
 		begin catch
+			if cursor_status('global', 'CURSE_OF_CHECK_ERTRAEGLICHKEIT')>=-1
+			begin
+				if cursor_status('global', 'CURSE_OF_CHECK_ERTRAEGLICHKEIT')>-1
+				begin
+					close CURSE_OF_CHECK_ERTRAEGLICHKEIT
+				end
+				deallocate CURSE_OF_CHECK_ERTRAEGLICHKEIT
+			end
 			;throw
+			rollback
 		end catch
 	end
 go

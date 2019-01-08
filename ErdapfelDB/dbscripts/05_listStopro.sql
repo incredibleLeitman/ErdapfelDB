@@ -48,7 +48,7 @@ begin
 		else if @ACTUALTABLENAME = '[TAB_GESCHMAECKER]'
 			set @cols = 'ID, BEZEICHNUNG'
 		else 
-			raiserror('ERROR: Could not create procedure. Invalid Tablename: %s', 12, 1, @ACTUALTABLENAME)
+			raiserror('ERROR: Invalid Tablename: %s', 12, 1, @TABLENAME)
 
 		declare @sql as varchar(max)
 		select @sql = 'select ' + @cols + ' from ' + @ACTUALTABLENAME
@@ -57,7 +57,7 @@ begin
 
 		if @@ROWCOUNT < 1
 		begin 
-			raiserror('WARNING: Table empty (it is severely lacking in rows)', 5, 1)
+			raiserror('WARNING: Table %s empty (it is severely lacking in rows)', 5, 1, @ACTUALTABLENAME)
 		end
 
 		commit transaction 
