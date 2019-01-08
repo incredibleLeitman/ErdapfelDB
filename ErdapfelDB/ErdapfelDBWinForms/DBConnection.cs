@@ -214,5 +214,27 @@ namespace ErdapfelDBWinForms
                 int rows = cmd.ExecuteNonQuery();
             }
         }
+
+        static public List<BasicModel> SearchForTaste(string i_text)
+        {
+            List<BasicModel> list = new List<BasicModel>();
+            using (SqlConnection conn = new SqlConnection(Constants.ConnectionString))
+            using (SqlCommand cmd = conn.CreateCommand())
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.CommandText = Constants.SP_SEARCH_TASTE;
+                cmd.Parameters.AddWithValue("NAME", i_text);
+
+                conn.Open();
+                using (SqlDataReader rd = cmd.ExecuteReader()) // execute
+                {
+                    while (rd.Read()) // read data
+                    {
+                        list.Add((BasicModel)Activator.CreateInstance(typeof(Taste), rd, false, 0));
+                    }
+                }
+            }
+            return list;
+        }
     }
 }
